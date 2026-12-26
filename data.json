@@ -414,8 +414,8 @@
     ],
     "contenido": "Revisa el repositorio https://github.com/aimrdy/dotta-experiments y adapta la skill a tu agente compatible (por ejemplo Claude Code). Define el objeto base: [OBJETO_3D], resolución objetivo: [RESOLUCION_PIXEL], paleta: [PALETA_COLORES] y comportamiento interactivo: [INTERACCION]. Verifica la licencia y dependencias locales antes de integrar.",
     "resultado": {
-      "imagen_url": "",
-      "alt": "",
+      "imagen_url": "https://raw.githubusercontent.com/aimrdy/dotta-experiments/media/pistol.webp",
+      "alt": "Pistola en pixel art interactivo generada con Dotta",
       "extracto": "Pieza visual en pixel art interactivo lista para prototipos o apoyos visuales en videos."
     },
     "parametros": "Requiere entorno de agente compatible y revisión de compatibilidad de navegador según el repo.",
@@ -495,8 +495,8 @@
     ],
     "contenido": "Consulta https://github.com/Seokwoooo/promptfilm para conocer requisitos y flujo. Define escena: [ESCENA], movimiento de cámara: [CAMARA], iluminación: [ILUMINACION] y duración objetivo: [DURACION].",
     "resultado": {
-      "imagen_url": "",
-      "alt": "",
+      "imagen_url": "https://raw.githubusercontent.com/Seokwoooo/promptfilm/main/docs/blackwell-loop.webp",
+      "alt": "Loop 3D Blackwell generado con Promptfilm",
       "extracto": "Borrador visual o clip base para cortes B-roll en Shorts, Reels o TikTok."
     },
     "parametros": "Puede implicar alto consumo de tokens y ajustes locales; probar primero con tomas cortas.",
