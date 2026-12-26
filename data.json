@@ -490,7 +490,135 @@
     "parametros": "Incluye retención en los primeros segundos, tasa de finalización y guardados si los tienes.",
     "cuando_no_usarlo": "Con muestras de 1 o 2 videos donde la variabilidad aleatoria es muy alta.",
     "fuente": "Propio / pendiente de prueba manual"
+  },[
+  {
+    "id": "skill-dotta-001",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "titulo": "Dotta — Objetos 3D a pixel art interactivo",
+    "resumen": "Skill de referencia para convertir objetos 3D en piezas de pixel art interactivas en flujos con agentes.",
+    "contenido": "Revisa el repositorio https://github.com/aimrdy/dotta-experiments y adapta la skill a tu agente compatible (por ejemplo Claude Code). Define el objeto base: [OBJETO_3D], resolución objetivo: [RESOLUCION_PIXEL], paleta: [PALETA_COLORES] y comportamiento interactivo: [INTERACCION]. Verifica la licencia y dependencias locales antes de integrar.",
+    "variables": ["[OBJETO_3D]", "[RESOLUCION_PIXEL]", "[PALETA_COLORES]", "[INTERACCION]"],
+    "resultado": {
+      "extracto": "Pieza visual en pixel art interactivo lista para prototipos o apoyos visuales en videos."
+    },
+    "parametros": "Requiere entorno de agente compatible y revisión de compatibilidad de navegador según el repo.",
+    "cuando_no_usarlo": "No usar si necesitas renderizado fotorrealista o publicación directa sin paso de exportación.",
+    "herramienta": "Claude Code / GitHub Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/aimrdy/dotta-experiments",
+    "tags": ["3d", "pixel-art", "interactivo", "produccion", "skill"]
+  },
+  {
+    "id": "skill-folio-002",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "titulo": "Folio — Explicadores isométricos interactivos",
+    "resumen": "Skill enfocada en anatomía visual y diagramas isométricos interactivos para piezas educativas.",
+    "contenido": "Consulta https://github.com/Ramakm/folio-anatomy para instalar o adaptar la skill. Especifica el sistema o tema: [TEMA_ANATOMIA], capas a desglosar: [CAPAS], idioma de etiquetas: [IDIOMA] y formato de salida: [FORMATO_SALIDA].",
+    "variables": ["[TEMA_ANATOMIA]", "[CAPAS]", "[IDIOMA]", "[FORMATO_SALIDA]"],
+    "resultado": {
+      "extracto": "Esquema isométrico por capas útil para explicar procesos técnicos o visuales."
+    },
+    "parametros": "Validar textos cortos en español para evitar saturación en vistas móviles.",
+    "cuando_no_usarlo": "No usar para narrativas rápidas de 15 segundos sin tiempo para leer etiquetas.",
+    "herramienta": "Claude Code / GitHub Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/Ramakm/folio-anatomy",
+    "tags": ["isometrico", "diagramas", "explicadores", "produccion", "skill"]
+  },
+  {
+    "id": "skill-particles-003",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "titulo": "Cool Particles — Animación con partículas 3D/isométricas",
+    "resumen": "Skill para generar animaciones de partículas 3D o isométricas orientadas a transiciones y fondos.",
+    "contenido": "Revisa https://github.com/kelvinkn17/skills y sigue su guía de instalación para agentes. Define forma base: [FORMA_BASE], densidad de partículas: [DENSIDAD], paleta: [PALETA] y duración/loop: [DURACION_LOOP].",
+    "variables": ["[FORMA_BASE]", "[DENSIDAD]", "[PALETA]", "[DURACION_LOOP]"],
+    "resultado": {
+      "extracto": "Secuencia de partículas lista para exportar o componer en edición de video."
+    },
+    "parametros": "Controlar densidad y FPS para no encarecer el renderizado ni el peso del clip.",
+    "cuando_no_usarlo": "No usar como reemplazo de un guion o gancho claro en videos informativos.",
+    "herramienta": "Claude Code / CLI Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/kelvinkn17/skills",
+    "tags": ["particulas", "3d", "animacion", "loops", "skill"]
+  },
+  {
+    "id": "skill-promptfilm-004",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "titulo": "Promptfilm — Escenas 3D / video desde prompt",
+    "resumen": "Skill orientada a generar piezas 3D o clips cortos a partir de instrucciones estructuradas.",
+    "contenido": "Consulta https://github.com/Seokwoooo/promptfilm para conocer requisitos y flujo. Define escena: [ESCENA], movimiento de cámara: [CAMARA], iluminación: [ILUMINACION] y duración objetivo: [DURACION].",
+    "variables": ["[ESCENA]", "[CAMARA]", "[ILUMINACION]", "[DURACION]"],
+    "resultado": {
+      "extracto": "Borrador visual o clip base para cortes B-roll en Shorts, Reels o TikTok."
+    },
+    "parametros": "Puede implicar alto consumo de tokens y ajustes locales; probar primero con tomas cortas.",
+    "cuando_no_usarlo": "No usar si buscas consistencia estricta de marca o personajes idénticos entre planos.",
+    "herramienta": "Claude Code / GitHub Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/Seokwoooo/promptfilm",
+    "tags": ["video-ia", "3d", "b-roll", "produccion", "skill"]
+  },
+  {
+    "id": "skill-lowpoly-005",
+    "tipo": "skill",
+    "categoria": "reutilizacion",
+    "titulo": "Low Poly Collage — Collages geométricos desde fotos",
+    "resumen": "Skill de referencia para transformar fotografías en composiciones tipo collage low-poly.",
+    "contenido": "Revisa https://github.com/run58669-maker/lowpoly-photo-collage y adapta su flujo. Indica fotos de entrada: [FOTOS_ENTRADA], nivel de triangulación: [NIVEL_POLY], proporción: [ASPECT_RATIO] y bordes: [BORDES].",
+    "variables": ["[FOTOS_ENTRADA]", "[NIVEL_POLY]", "[ASPECT_RATIO]", "[BORDES]"],
+    "resultado": {
+      "extracto": "Imagen compuesta reutilizable para portadas, carruseles o transiciones estáticas."
+    },
+    "parametros": "Revisar derechos de uso de las fotografías originales antes de reutilizarlas.",
+    "cuando_no_usarlo": "No usar cuando la fotografía requiera detalle facial intacto o fidelidad documental.",
+    "herramienta": "GitHub Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/run58669-maker/lowpoly-photo-collage",
+    "tags": ["collage", "low-poly", "fotografia", "reutilizacion", "skill"]
+  },
+  {
+    "id": "skill-isofigure-006",
+    "tipo": "skill",
+    "categoria": "ideas",
+    "titulo": "Iso Figure — Personajes y figuras isométricas con IA",
+    "resumen": "Skill para estandarizar conceptos de figuras isométricas al planificar series visuales.",
+    "contenido": "Consulta https://github.com/MrBongoC/ai-iso-skill para su estructura. Define arquetipo: [ARQUETIPO], accesorios: [ACCESORIOS], ángulo: [ANGULO] y fondo: [FONDO].",
+    "variables": ["[ARQUETIPO]", "[ACCESORIOS]", "[ANGULO]", "[FONDO]"],
+    "resultado": {
+      "extracto": "Concepto visual consistente para miniaturas, avatares de serie o storyboards."
+    },
+    "parametros": "Mantener un bloque fijo de estilo entre iteraciones para reducir variaciones no deseadas.",
+    "cuando_no_usarlo": "No usar para fotografía real de producto o testimonios humanos.",
+    "herramienta": "GitHub Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/MrBongoC/ai-iso-skill",
+    "tags": ["isometrico", "personajes", "concept-art", "ideas", "skill"]
+  },
+  {
+    "id": "skill-3dviz-007",
+    "tipo": "skill",
+    "categoria": "optimizacion",
+    "titulo": "3Dviz Pro Max — Presentación visual de conceptos 3D",
+    "resumen": "Skill de referencia para elevar la presentación y claridad de visualizaciones 3D.",
+    "contenido": "Revisa https://github.com/viettranx/3dviz-pro-max y ajusta los parámetros a tu caso. Define pieza: [PIEZA], enfoque de encuadre: [ENCUADRE], acabado: [ACABADO] y objetivo: [OBJETIVO_VISUAL].",
+    "variables": ["[PIEZA]", "[ENCUADRE]", "[ACABADO]", "[OBJETIVO_VISUAL]"],
+    "resultado": {
+      "extracto": "Directrices de presentación para mejorar legibilidad y retención en piezas técnicas."
+    },
+    "parametros": "Confirmar licencia, scripts y dependencias del repositorio antes de usar en proyectos de clientes.",
+    "cuando_no_usarlo": "No usar sin validar el resultado final si el proyecto exige precisión CAD o ingenieril.",
+    "herramienta": "GitHub Skill",
+    "actualizado": "2026-12",
+    "fuente": "https://github.com/viettranx/3dviz-pro-max",
+    "tags": ["3d", "visualizacion", "presentacion", "optimizacion", "skill"]
   }
+]
+
 
 
 
