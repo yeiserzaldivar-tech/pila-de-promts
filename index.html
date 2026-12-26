@@ -88,13 +88,10 @@
       background: var(--surface);
     }
 
-    .search-row select {
-      padding: 0.7rem 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: var(--surface);
-      cursor: pointer;
+    .type-chips {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .chips {
@@ -103,7 +100,8 @@
       flex-wrap: wrap;
     }
 
-    .chip {
+    .chip,
+    .type-chip {
       padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -114,7 +112,8 @@
       transition: all 0.15s ease;
     }
 
-    .chip.active {
+    .chip.active,
+    .type-chip.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
@@ -325,11 +324,11 @@
     <section class="controls" aria-label="Filtros del catálogo">
       <div class="search-row">
         <input id="searchInput" type="search" placeholder="Buscar por título, problema o etiqueta..." />
-        <select id="typeFilter" aria-label="Filtrar por tipo">
-          <option value="todos">Todos los tipos</option>
-          <option value="prompt">Prompts</option>
-          <option value="skill">Skills</option>
-        </select>
+      </div>
+      <div class="type-chips" id="typeChips" aria-label="Filtrar por tipo">
+        <button class="type-chip active" type="button" data-type="todos">Todos los tipos</button>
+        <button class="type-chip" type="button" data-type="prompt">Prompts</button>
+        <button class="type-chip" type="button" data-type="skill">Skills</button>
       </div>
       <div class="chips" id="categoryChips">
         <button class="chip active" data-cat="todas">Todas</button>
@@ -407,11 +406,12 @@
   <script>
     let items = [];
     let activeCategory = 'todas';
+    let activeType = 'todos';
 
     const grid = document.getElementById('catalogGrid');
     const metaBar = document.getElementById('metaBar');
     const searchInput = document.getElementById('searchInput');
-    const typeFilter = document.getElementById('typeFilter');
+    const typeChips = document.querySelectorAll('.type-chip');
     const chips = document.querySelectorAll('.chip');
 
     const modalBackdrop = document.getElementById('modalBackdrop');
@@ -433,11 +433,10 @@
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
-      const tipo = typeFilter.value;
 
       const filtered = items.filter(item => {
         const matchCat = activeCategory === 'todas' || (item.categoria || '').toLowerCase() === activeCategory;
-        const matchTipo = tipo === 'todos' || (item.tipo || '').toLowerCase() === tipo;
+        const matchTipo = activeType === 'todos' || (item.tipo || '').toLowerCase() === activeType;
         const text = [
           item.titulo,
           item.resumen,
@@ -536,6 +535,15 @@
       }[m]));
     }
 
+    typeChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        typeChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeType = chip.dataset.type;
+        render();
+      });
+    });
+
     chips.forEach(chip => {
       chip.addEventListener('click', () => {
         chips.forEach(c => c.classList.remove('active'));
@@ -546,7 +554,6 @@
     });
 
     searchInput.addEventListener('input', render);
-    typeFilter.addEventListener('change', render);
     modalClose.addEventListener('click', () => modalBackdrop.classList.remove('open'));
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
