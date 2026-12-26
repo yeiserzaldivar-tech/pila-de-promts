@@ -159,4 +159,429 @@
     "actualizado": "2026-12-23",
     "resumen": "Descompone la transcripción o descripción de un video exitoso para detectar su patrón de gancho, ritmo y cierre.",
     "variables": [
-      "TRANSCRIPCION_
+      "TRANSCRIPCION_O_RESUMEN"
+    ],
+    "contenido": "Analiza la estructura de este video corto exitoso sin copiar sus frases:\n[TRANSCRIPCION_O_RESUMEN]\n\nDevuelve:\n1. Qué tipo de gancho usó en los primeros 3 segundos.\n2. Cómo mantuvo el interés en la parte central (lista, historia, contraste, etc.).\n3. Qué llamado a la acción usó al final.\n4. Una plantilla reutilizable con huecos [ENTRE CORCHETES] para aplicar la misma estructura a otro tema.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Desglose de gancho + estructura central + cierre + plantilla reutilizable para tu propio nicho."
+    },
+    "parametros": "Pega la transcripción real de un video que ya haya funcionado en tu sector.",
+    "cuando_no_usarlo": "No promete predecir viralidad futura; sirve únicamente para estudiar estructuras que ya funcionaron.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "idea-001",
+    "slug": "generador-30-ideas-contenido",
+    "titulo": "Generador de 30 ideas de contenido",
+    "tipo": "prompt",
+    "categoria": "ideas",
+    "tags": ["calendario", "ideas", "creadores"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Crea un mes de ideas variadas según tu nicho, público y objetivo principal (alcance, confianza o venta).",
+    "variables": [
+      "NICHO",
+      "PUBLICO_OBJETIVO",
+      "OBJETIVO_PRINCIPAL"
+    ],
+    "contenido": "Genera 30 ideas de videos cortos (30 a 60 segundos) para el nicho de [NICHO], dirigidos a [PUBLICO_OBJETIVO], con el objetivo principal de [OBJETIVO_PRINCIPAL].\nDivide las 30 ideas en 3 bloques de 10:\n- 10 educativas (tips, tutoriales rápidos).\n- 10 de autoridad u opinión (mitos, errores, comparativas).\n- 10 de conexión (historias, casos reales, preguntas frecuentes).\nEntrega el resultado en una lista numerada con: Título breve + Formato sugerido.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Tabla con 30 ideas equilibradas entre contenido educativo, opinión y conexión."
+    },
+    "parametros": "Sé específico con el objetivo (ej. 'conseguir seguidores que quieran aprender' en lugar de 'vender más').",
+    "cuando_no_usarlo": "Cuando todavía no tienes claro a qué público concreto le hablas.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "idea-002",
+    "slug": "generador-ganchos-irresistibles",
+    "titulo": "Generador de ganchos para los primeros 3 segundos",
+    "tipo": "prompt",
+    "categoria": "ideas",
+    "tags": ["ganchos", "retencion", "shorts"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Propone 10 aperturas distintas para un mismo tema, evitando saludos y frases genéricas.",
+    "variables": [
+      "TEMA_DEL_VIDEO",
+      "PUBLICO_OBJETIVO"
+    ],
+    "contenido": "Escribe 10 ganchos de máximo 12 palabras cada uno para abrir un video corto sobre [TEMA_DEL_VIDEO] dirigido a [PUBLICO_OBJETIVO].\nNo uses saludos ('Hola', '¿Cómo están?').\nIncluye:\n- 3 ganchos de error común ('Deja de hacer...').\n- 3 ganchos de curiosidad o contraste.\n- 2 ganchos de resultado directo.\n- 2 ganchos en forma de pregunta provocadora.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "10 frases de apertura directas listas para leer en voz alta en los primeros 3 segundos."
+    },
+    "parametros": "Lee cada gancho en voz alta; quédate con el que suene más natural en tu forma de hablar.",
+    "cuando_no_usarlo": "En contenido corporativo formal o anuncios con tono institucional sobrio.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "idea-003",
+    "slug": "generador-angulos-creativos",
+    "titulo": "Generador de ángulos creativos",
+    "tipo": "prompt",
+    "categoria": "ideas",
+    "tags": ["creatividad", "angulos", "enfoque"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Convierte una idea común en 5 enfoques distintos: educativo, narrativo, polémico, humorístico y práctico.",
+    "variables": [
+      "IDEA_BASE"
+    ],
+    "contenido": "Toma esta idea común: [IDEA_BASE].\nPropón 5 ángulos diferentes para grabarla en un video corto sin repetir el mismo enfoque:\n1. Educativo paso a paso.\n2. Narrativo / experiencia personal.\n3. Polémico o contraintuitivo (respetuoso).\n4. Humorístico o relatable.\n5. Comparativo (antes vs. después o método lento vs. rápido).\nPara cada ángulo dame: 1 frase de gancho + resumen en 1 línea de cómo desarrollarlo.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "5 formas distintas de grabar la misma idea para no aburrir a tu audiencia."
+    },
+    "parametros": "Ideal para sacar una semana entera de contenido a partir de un solo tema fuerte.",
+    "cuando_no_usarlo": "Cuando el tema requiere rigor técnico estricto donde el humor o la polémica no aportan valor.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "guion-001",
+    "slug": "guionista-de-videos-cortos",
+    "titulo": "Guionista de videos cortos (30–60 s)",
+    "tipo": "prompt",
+    "categoria": "guiones",
+    "tags": ["guiones", "shorts", "reels"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Convierte una idea o tema en un guion listo para grabar con gancho, desarrollo claro y cierre.",
+    "variables": [
+      "IDEA_O_TEMA",
+      "DURACION_SEGUNDOS",
+      "PUBLICO_OBJETIVO"
+    ],
+    "contenido": "Escribe un guion hablado de aproximadamente [DURACION_SEGUNDOS] segundos sobre [IDEA_O_TEMA] para [PUBLICO_OBJETIVO].\nEstructura:\n1. Gancho (primeros 3 segundos, sin saludos).\n2. Desarrollo (3 puntos breves y accionables).\n3. Cierre (1 frase que invite a guardar o comentar).\nUsa frases cortas, naturales y fáciles de decir en voz alta.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Guion limpio dividido por bloques de tiempo y listo para leer en teleprompter."
+    },
+    "parametros": "Calcula ~130–150 palabras por minuto al leer en voz alta.",
+    "cuando_no_usarlo": "Si necesitas un guion comercial con guiones legales o disclaimers obligatorios.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "guion-002",
+    "slug": "convertidor-texto-en-storytelling",
+    "titulo": "Convertidor de texto en storytelling",
+    "tipo": "prompt",
+    "categoria": "guiones",
+    "tags": ["storytelling", "narrativa", "conexion"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "media",
+    "actualizado": "2026-12-23",
+    "resumen": "Transforma una experiencia, dato o nota suelta en una microhistoria con tensión y aprendizaje.",
+    "variables": [
+      "HECHO_O_EXPERIENCIA",
+      "LECCION_FINAL"
+    ],
+    "contenido": "Convierte esta experiencia en una historia corta para video vertical:\nHecho: [HECHO_O_EXPERIENCIA]\nLección final: [LECCION_FINAL]\n\nSigue este arco:\n- Situación inicial en 1 línea.\n- El error, fricción o giro inesperado.\n- Qué cambió al resolverlo.\n- Cierre conectado con [LECCION_FINAL].\nNo inventes detalles que no estén en la entrada.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Microhistoria con inicio, giro y moraleja sin sonar a discurso motivacional vacío."
+    },
+    "parametros": "Funciona mejor con anécdotas reales de trabajo o pruebas fallidas.",
+    "cuando_no_usarlo": "Cuando el público busca una ficha rápida de referencia sin contexto narrativo.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "guion-003",
+    "slug": "simplificador-explicaciones-complejas",
+    "titulo": "Simplificador de explicaciones complejas",
+    "tipo": "prompt",
+    "categoria": "guiones",
+    "tags": ["educacion", "claridad", "analogias"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Traduce un concepto técnico o denso a una analogía cotidiana entendible en segundos.",
+    "variables": [
+      "CONCEPTO_TECNICO",
+      "ANALOGIA_COTIDIANA"
+    ],
+    "contenido": "Explica [CONCEPTO_TECNICO] como si se lo contaras a alguien sin base técnica, usando una analogía relacionada con [ANALOGIA_COTIDIANA].\nEntrega:\n1. Definición en 1 frase sin jerga.\n2. La analogía aplicada.\n3. Qué límite tiene esa analogía (para no confundir).",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Explicación clara + analogía práctica + aclaración de límites."
+    },
+    "parametros": "Revisa siempre que la analogía no distorsione el funcionamiento real.",
+    "cuando_no_usarlo": "En documentación técnica oficial o auditorías donde la precisión literal es obligatoria.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "prod-001",
+    "slug": "planificador-escenas-y-broll",
+    "titulo": "Planificador de escenas y B-roll",
+    "tipo": "prompt",
+    "categoria": "produccion",
+    "tags": ["b-roll", "escenas", "edicion"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Divide un guion en planos y sugerencias de B-roll filmables con móvil para mantener el ritmo.",
+    "variables": [
+      "GUION"
+    ],
+    "contenido": "Divide este guion en escenas de 3 a 5 segundos para grabación vertical:\n[GUION]\n\nDevuelve una tabla con:\n- Escena #\n- Línea del guion\n- Plano / B-roll sugerido (grabable con teléfono)\n- Texto corto en pantalla",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Tabla de rodaje lista para grabar en una sola sesión sin improvisar planos."
+    },
+    "parametros": "Agrupa tomas en el mismo lugar para grabarlas todas juntas.",
+    "cuando_no_usarlo": "En piezas de animación ya guionizadas cuadro a cuadro.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "prod-002",
+    "slug": "generador-subtitulos-por-escenas",
+    "titulo": "Skill: generador de subtítulos por escenas",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "tags": ["subtitulos", "retencion", "formato"],
+    "herramienta": "ChatGPT / Claude",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Formatea una transcripción en bloques cortos de lectura rápida y destaca palabras clave.",
+    "variables": [
+      "TRANSCRIPCION"
+    ],
+    "contenido": "Convierte esta transcripción en bloques de subtítulos para video vertical (máximo 4-5 palabras por línea, sin alterar las palabras originales):\n[TRANSCRIPCION]\n\nResalta en MAYÚSCULAS solo 1 palabra clave o cifra por bloque. Separa cada bloque con una línea en blanco.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Bloques limpios listos para pegar o revisar en tu editor de subtítulos."
+    },
+    "parametros": "Evita poner todo el bloque en mayúsculas para no cansar la vista.",
+    "cuando_no_usarlo": "Cuando necesites subtítulos con marcas de tiempo exactas (SRT/VTT) generadas por audio.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "opt-001",
+    "slug": "generador-titulos-y-portadas",
+    "titulo": "Generador de títulos y portadas",
+    "tipo": "prompt",
+    "categoria": "optimizacion",
+    "tags": ["titulos", "portadas", "ctr"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Propone combinaciones de título y texto de portada que se complementan sin repetir exactamente lo mismo.",
+    "variables": [
+      "TEMA_DEL_VIDEO",
+      "PLATAFORMA"
+    ],
+    "contenido": "Genera 5 combinaciones de título y texto de portada para un video sobre [TEMA_DEL_VIDEO] en [PLATAFORMA]. El texto de portada debe tener máximo 3 palabras y aportar un ángulo distinto al título (no repetir las mismas palabras).",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "5 pares título + portada listos para probar en A/B."
+    },
+    "parametros": "Prioriza claridad frente a clickbait vacío; ajusta el tono al formato de la plataforma.",
+    "cuando_no_usarlo": "Cuando el video ya tiene portada fija de serie o campaña aprobada.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "skill-dotta-001",
+    "slug": "dotta-3d-a-pixel-art",
+    "titulo": "Dotta — Objetos 3D a pixel art interactivo",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "tags": ["3d", "pixel-art", "interactivo", "produccion", "skill"],
+    "herramienta": "Claude Code / GitHub Skill",
+    "dificultad": "media",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill de referencia para convertir objetos 3D en piezas de pixel art interactivas en flujos con agentes.",
+    "variables": [
+      "OBJETO_3D",
+      "RESOLUCION_PIXEL",
+      "PALETA_COLORES",
+      "INTERACCION"
+    ],
+    "contenido": "Revisa el repositorio https://github.com/aimrdy/dotta-experiments y adapta la skill a tu agente compatible (por ejemplo Claude Code). Define el objeto base: [OBJETO_3D], resolución objetivo: [RESOLUCION_PIXEL], paleta: [PALETA_COLORES] y comportamiento interactivo: [INTERACCION]. Verifica la licencia y dependencias locales antes de integrar.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Pieza visual en pixel art interactivo lista para prototipos o apoyos visuales en videos."
+    },
+    "parametros": "Requiere entorno de agente compatible y revisión de compatibilidad de navegador según el repo.",
+    "cuando_no_usarlo": "No usar si necesitas renderizado fotorrealista o publicación directa sin paso de exportación.",
+    "fuente": "https://github.com/aimrdy/dotta-experiments"
+  },
+  {
+    "id": "skill-folio-002",
+    "slug": "folio-explicadores-isometricos",
+    "titulo": "Folio — Explicadores isométricos interactivos",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "tags": ["isometrico", "diagramas", "explicadores", "produccion", "skill"],
+    "herramienta": "Claude Code / GitHub Skill",
+    "dificultad": "media",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill enfocada en anatomía visual y diagramas isométricos interactivos para piezas educativas.",
+    "variables": [
+      "TEMA_ANATOMIA",
+      "CAPAS",
+      "IDIOMA",
+      "FORMATO_SALIDA"
+    ],
+    "contenido": "Consulta https://github.com/Ramakm/folio-anatomy para instalar o adaptar la skill. Especifica el sistema o tema: [TEMA_ANATOMIA], capas a desglosar: [CAPAS], idioma de etiquetas: [IDIOMA] y formato de salida: [FORMATO_SALIDA].",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Esquema isométrico por capas útil para explicar procesos técnicos o visuales."
+    },
+    "parametros": "Validar textos cortos en español para evitar saturación en vistas móviles.",
+    "cuando_no_usarlo": "No usar para narrativas rápidas de 15 segundos sin tiempo para leer etiquetas.",
+    "fuente": "https://github.com/Ramakm/folio-anatomy"
+  },
+  {
+    "id": "skill-particles-003",
+    "slug": "cool-particles-animacion-3d",
+    "titulo": "Cool Particles — Animación con partículas 3D/isométricas",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "tags": ["particulas", "3d", "animacion", "loops", "skill"],
+    "herramienta": "Claude Code / CLI Skill",
+    "dificultad": "media",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill para generar animaciones de partículas 3D o isométricas orientadas a transiciones y fondos.",
+    "variables": [
+      "FORMA_BASE",
+      "DENSIDAD",
+      "PALETA",
+      "DURACION_LOOP"
+    ],
+    "contenido": "Revisa https://github.com/kelvinkn17/skills y sigue su guía de instalación para agentes. Define forma base: [FORMA_BASE], densidad de partículas: [DENSIDAD], paleta: [PALETA] y duración/loop: [DURACION_LOOP].",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Secuencia de partículas lista para exportar o componer en edición de video."
+    },
+    "parametros": "Controlar densidad y FPS para no encarecer el renderizado ni el peso del clip.",
+    "cuando_no_usarlo": "No usar como reemplazo de un guion o gancho claro en videos informativos.",
+    "fuente": "https://github.com/kelvinkn17/skills"
+  },
+  {
+    "id": "skill-promptfilm-004",
+    "slug": "promptfilm-escenas-3d-video",
+    "titulo": "Promptfilm — Escenas 3D / video desde prompt",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "tags": ["video-ia", "3d", "b-roll", "produccion", "skill"],
+    "herramienta": "Claude Code / GitHub Skill",
+    "dificultad": "media",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill orientada a generar piezas 3D o clips cortos a partir de instrucciones estructuradas.",
+    "variables": [
+      "ESCENA",
+      "CAMARA",
+      "ILUMINACION",
+      "DURACION"
+    ],
+    "contenido": "Consulta https://github.com/Seokwoooo/promptfilm para conocer requisitos y flujo. Define escena: [ESCENA], movimiento de cámara: [CAMARA], iluminación: [ILUMINACION] y duración objetivo: [DURACION].",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Borrador visual o clip base para cortes B-roll en Shorts, Reels o TikTok."
+    },
+    "parametros": "Puede implicar alto consumo de tokens y ajustes locales; probar primero con tomas cortas.",
+    "cuando_no_usarlo": "No usar si buscas consistencia estricta de marca o personajes idénticos entre planos.",
+    "fuente": "https://github.com/Seokwoooo/promptfilm"
+  },
+  {
+    "id": "skill-lowpoly-005",
+    "slug": "low-poly-collage-fotos",
+    "titulo": "Low Poly Collage — Collages geométricos desde fotos",
+    "tipo": "skill",
+    "categoria": "reutilizacion",
+    "tags": ["collage", "low-poly", "fotografia", "reutilizacion", "skill"],
+    "herramienta": "GitHub Skill",
+    "dificultad": "facil",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill de referencia para transformar fotografías en composiciones tipo collage low-poly.",
+    "variables": [
+      "FOTOS_ENTRADA",
+      "NIVEL_POLY",
+      "ASPECT_RATIO",
+      "BORDES"
+    ],
+    "contenido": "Revisa https://github.com/run58669-maker/lowpoly-photo-collage y adapta su flujo. Indica fotos de entrada: [FOTOS_ENTRADA], nivel de triangulación: [NIVEL_POLY], proporción: [ASPECT_RATIO] y bordes: [BORDES].",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Imagen compuesta reutilizable para portadas, carruseles o transiciones estáticas."
+    },
+    "parametros": "Revisar derechos de uso de las fotografías originales antes de reutilizarlas.",
+    "cuando_no_usarlo": "No usar cuando la fotografía requiera detalle facial intacto o fidelidad documental.",
+    "fuente": "https://github.com/run58669-maker/lowpoly-photo-collage"
+  },
+  {
+    "id": "skill-isofigure-006",
+    "slug": "iso-figure-personajes-isometricos",
+    "titulo": "Iso Figure — Personajes y figuras isométricas con IA",
+    "tipo": "skill",
+    "categoria": "ideas",
+    "tags": ["isometrico", "personajes", "concept-art", "ideas", "skill"],
+    "herramienta": "GitHub Skill",
+    "dificultad": "facil",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill para estandarizar conceptos de figuras isométricas al planificar series visuales.",
+    "variables": [
+      "ARQUETIPO",
+      "ACCESORIOS",
+      "ANGULO",
+      "FONDO"
+    ],
+    "contenido": "Consulta https://github.com/MrBongoC/ai-iso-skill para su estructura. Define arquetipo: [ARQUETIPO], accesorios: [ACCESORIOS], ángulo: [ANGULO] y fondo: [FONDO].",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Concepto visual consistente para miniaturas, avatares de serie o storyboards."
+    },
+    "parametros": "Mantener un bloque fijo de estilo entre iteraciones para reducir variaciones no deseadas.",
+    "cuando_no_usarlo": "No usar para fotografía real de producto o testimonios humanos.",
+    "fuente": "https://github.com/MrBongoC/ai-iso-skill"
+  },
+  {
+    "id": "skill-3dviz-007",
+    "slug": "3dviz-pro-max-presentacion-3d",
+    "titulo": "3Dviz Pro Max — Presentación visual de conceptos 3D",
+    "tipo": "skill",
+    "categoria": "optimizacion",
+    "tags": ["3d", "visualizacion", "presentacion", "optimizacion", "skill"],
+    "herramienta": "GitHub Skill",
+    "dificultad": "media",
+    "actualizado": "2026-12-26",
+    "resumen": "Skill de referencia para elevar la presentación y claridad de visualizaciones 3D.",
+    "variables": [
+      "PIEZA",
+      "ENCUADRE",
+      "ACABADO",
+      "OBJETIVO_VISUAL"
+    ],
+    "contenido": "Revisa https://github.com/viettranx/3dviz-pro-max y ajusta los parámetros a tu caso. Define pieza: [PIEZA], enfoque de encuadre: [ENCUADRE], acabado: [ACABADO] y objetivo: [OBJETIVO_VISUAL].",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Directrices de presentación para mejorar legibilidad y retención en piezas técnicas."
+    },
+    "parametros": "Confirmar licencia, scripts y dependencias del repositorio antes de usar en proyectos de clientes.",
+    "cuando_no_usarlo": "No usar sin validar el resultado final si el proyecto exige precisión CAD o ingenieril.",
+    "fuente": "https://github.com/viettranx/3dviz-pro-max"
+  }
+]
