@@ -88,12 +88,7 @@
       background: var(--surface);
     }
 
-    .type-chips {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
-
+    .type-chips,
     .chips {
       display: flex;
       gap: 0.45rem;
@@ -291,6 +286,39 @@
 
     .btn-primary:hover { background: var(--accent-hover); }
 
+    /* Imagen y demo en modal */
+    .modal-image-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f2f5f2;
+    }
+
+    .modal-image-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      background: #f2f5f2;
+    }
+
+    .demo-wrap iframe {
+      width: 100%;
+      height: 380px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      display: block;
+    }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
     /* Newsletter */
     .newsletter-box {
       max-width: 520px;
@@ -330,22 +358,13 @@
         <button class="type-chip" type="button" data-type="prompt">Prompts</button>
         <button class="type-chip" type="button" data-type="skill">Skills</button>
       </div>
-      <div class="chips" id="categoryChips">
-        <button class="chip active" data-cat="todas">Todas</button>
-        <button class="chip" data-cat="investigacion">Investigación</button>
-        <button class="chip" data-cat="ideas">Ideas</button>
-        <button class="chip" data-cat="guiones">Guiones</button>
-        <button class="chip" data-cat="produccion">Producción</button>
-        <button class="chip" data-cat="optimizacion">Optimización</button>
-        <button class="chip" data-cat="reutilizacion">Reutilización</button>
-      </div>
+      <div class="chips" id="categoryChips" aria-label="Filtrar por categoría"></div>
     </section>
 
     <div class="meta-bar" id="metaBar">Cargando catálogo...</div>
 
     <main class="grid" id="catalogGrid"></main>
 
-    <!-- Bloque Newsletter: solo el embed de Substack -->
     <section class="newsletter-box" aria-label="Newsletter Labs Notes">
       <iframe
         src="https://labsnotes.substack.com/embed"
@@ -369,6 +388,21 @@
       <div class="card-badges" id="modalBadges"></div>
       <h2 id="modalTitle"></h2>
       <p id="modalResumen" style="color: var(--muted);"></p>
+
+      <div class="modal-section" id="modalImagenSection" style="display: none;">
+        <strong>Vista previa</strong>
+        <div class="modal-image-wrap">
+          <img id="modalImagen" src="" alt="" loading="lazy" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div class="modal-section" id="modalDemoSection" style="display: none;">
+        <strong>Demo interactiva</strong>
+        <div class="demo-wrap">
+          <iframe id="modalDemoFrame" title="Demo interactiva" loading="lazy"></iframe>
+        </div>
+        <a id="modalDemoLink" class="btn-link" target="_blank" rel="noopener">Abrir demo en pestaña completa ↗</a>
+      </div>
 
       <div class="modal-section" id="modalVarsSection">
         <strong>Variables editables</strong>
@@ -412,18 +446,47 @@
     const metaBar = document.getElementById('metaBar');
     const searchInput = document.getElementById('searchInput');
     const typeChips = document.querySelectorAll('.type-chip');
-    const chips = document.querySelectorAll('.chip');
+    const categoryChipsContainer = document.getElementById('categoryChips');
 
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalClose = document.getElementById('modalClose');
     const modalCopyBtn = document.getElementById('modalCopyBtn');
     let currentPromptText = '';
 
+    function renderCategoryChips() {
+      const cats = [...new Set(items.map(i => i.categoria).filter(Boolean))].sort();
+      if (!cats.includes(activeCategory) && activeCategory !== 'todas') activeCategory = 'todas';
+
+      categoryChipsContainer.innerHTML = '';
+
+      const addChip = (value, label) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (activeCategory === value ? ' active' : '');
+        b.dataset.cat = value;
+        b.textContent = label;
+        b.addEventListener('click', () => {
+          categoryChipsContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          b.classList.add('active');
+          activeCategory = value;
+          render();
+        });
+        categoryChipsContainer.appendChild(b);
+      };
+
+      addChip('todas', 'Todas');
+      cats.forEach(cat => {
+        const label = cat.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        addChip(cat, label);
+      });
+    }
+
     async function loadCatalog() {
       try {
         const res = await fetch('data.json?v=' + Date.now());
         if (!res.ok) throw new Error('No se pudo cargar data.json');
         items = await res.json();
+        renderCategoryChips();
         render();
       } catch (err) {
         metaBar.textContent = 'Error cargando data.json';
@@ -504,7 +567,43 @@
       document.getElementById('modalVarsSection').style.display = vars ? 'block' : 'none';
       document.getElementById('modalVars').textContent = vars;
 
-      const extracto = item.resultado && item.resultado.extracto ? item.resultado.extracto : '';
+      const res = item.resultado || {};
+
+      // Imagen estática
+      const imgUrl = (res.imagen_url || '').trim();
+      const modalImagenSection = document.getElementById('modalImagenSection');
+      const modalImagen = document.getElementById('modalImagen');
+      if (imgUrl) {
+        modalImagen.onerror = () => {
+          modalImagenSection.style.display = 'none';
+          modalImagen.removeAttribute('src');
+        };
+        modalImagen.alt = res.alt || item.titulo || 'Vista previa';
+        modalImagen.src = imgUrl;
+        modalImagenSection.style.display = 'block';
+      } else {
+        modalImagen.onerror = null;
+        modalImagen.removeAttribute('src');
+        modalImagen.alt = '';
+        modalImagenSection.style.display = 'none';
+      }
+
+      // Demo HTML opcional
+      const demoUrl = (res.demo_url || '').trim();
+      const modalDemoSection = document.getElementById('modalDemoSection');
+      const modalDemoFrame = document.getElementById('modalDemoFrame');
+      const modalDemoLink = document.getElementById('modalDemoLink');
+      if (demoUrl) {
+        modalDemoFrame.src = demoUrl;
+        modalDemoLink.href = demoUrl;
+        modalDemoSection.style.display = 'block';
+      } else {
+        modalDemoFrame.src = 'about:blank';
+        modalDemoLink.removeAttribute('href');
+        modalDemoSection.style.display = 'none';
+      }
+
+      const extracto = res.extracto || '';
       document.getElementById('modalResultadoSection').style.display = extracto ? 'block' : 'none';
       document.getElementById('modalResultado').textContent = extracto;
 
@@ -518,15 +617,39 @@
         `Herramienta: ${item.herramienta || 'IA'} · Actualizado: ${item.actualizado || '-'} · Fuente: ${item.fuente || '-'}`;
 
       modalCopyBtn.textContent = 'Copiar prompt';
+      document.body.style.overflow = 'hidden';
       modalBackdrop.classList.add('open');
     }
 
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+      const modalDemoFrame = document.getElementById('modalDemoFrame');
+      if (modalDemoFrame) modalDemoFrame.src = 'about:blank';
+    }
+
     function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
+      const done = () => {
         const original = btn.textContent;
         btn.textContent = '¡Copiado!';
         setTimeout(() => { btn.textContent = original; }, 1400);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) {}
+      document.body.removeChild(ta);
     }
 
     function escapeHtml(str) {
@@ -544,19 +667,13 @@
       });
     });
 
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        activeCategory = chip.dataset.cat;
-        render();
-      });
-    });
-
     searchInput.addEventListener('input', render);
-    modalClose.addEventListener('click', () => modalBackdrop.classList.remove('open'));
+    modalClose.addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
     });
     modalCopyBtn.addEventListener('click', () => copyText(currentPromptText, modalCopyBtn));
 
