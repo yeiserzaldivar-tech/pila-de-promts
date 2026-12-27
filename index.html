@@ -286,6 +286,28 @@
 
     .btn-primary:hover { background: var(--accent-hover); }
 
+    a.btn-primary {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-secondary:hover { background: var(--tag-bg); }
+
     /* Imagen y demo en modal */
     .modal-image-wrap {
       border: 1px solid var(--border);
@@ -416,6 +438,8 @@
 
       <div class="modal-actions">
         <button class="btn-primary" id="modalCopyBtn">Copiar prompt</button>
+        <a class="btn-primary" id="modalZipBtn" style="display:none; background:#8a6612;" target="_blank" rel="noopener">Descargar skill (ZIP)</a>
+        <button class="btn-secondary" id="modalSkillMdBtn" style="display:none;">Descargar SKILL.md</button>
       </div>
 
       <div class="modal-section" id="modalResultadoSection">
@@ -451,6 +475,8 @@
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalClose = document.getElementById('modalClose');
     const modalCopyBtn = document.getElementById('modalCopyBtn');
+    const modalZipBtn = document.getElementById('modalZipBtn');
+    const modalSkillMdBtn = document.getElementById('modalSkillMdBtn');
     let currentPromptText = '';
 
     function renderCategoryChips() {
@@ -603,6 +629,28 @@
         modalDemoSection.style.display = 'none';
       }
 
+      // Descarga de skill: ZIP si es repo de GitHub, SKILL.md si es skill de prompt propio
+      const zipUrl = repoZipUrl(item);
+      if (zipUrl) {
+        modalZipBtn.href = zipUrl;
+        modalZipBtn.style.display = 'inline-flex';
+      } else {
+        modalZipBtn.removeAttribute('href');
+        modalZipBtn.style.display = 'none';
+      }
+
+      if ((item.tipo || '').toLowerCase() === 'skill' && !zipUrl) {
+        modalSkillMdBtn.style.display = 'inline-flex';
+        modalSkillMdBtn.onclick = () => downloadText(
+          (item.slug || 'skill') + '-SKILL.md',
+          skillMd(item),
+          'text/markdown'
+        );
+      } else {
+        modalSkillMdBtn.style.display = 'none';
+        modalSkillMdBtn.onclick = null;
+      }
+
       const extracto = res.extracto || '';
       document.getElementById('modalResultadoSection').style.display = extracto ? 'block' : 'none';
       document.getElementById('modalResultado').textContent = extracto;
@@ -656,6 +704,50 @@
       return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function repoZipUrl(item) {
+      const explicit = (item.resultado && item.resultado.zip_url) || item.zip_url;
+      if (explicit) return String(explicit).trim();
+
+      const hay = [item.fuente, item.contenido].filter(Boolean).join('\n');
+      const m = hay.match(/https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);
+      if (!m) return '';
+
+      const owner = m[1];
+      const repo = m[2].replace(/\.git$/i, '').replace(/[.,;:)]+$/, '');
+      if (['blob', 'tree', 'raw', 'issues', 'pull', 'releases', 'archive'].includes(repo.toLowerCase())) return '';
+
+      return `https://github.com/${owner}/${repo}/archive/HEAD.zip`;
+    }
+
+    function skillMd(item) {
+      const name = String(item.slug || item.id || 'skill')
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+
+      const desc = String(item.resumen || '')
+        .replace(/\s+/g, ' ')
+        .replace(/"/g, '\\"');
+
+      const vars = (item.variables || []).length
+        ? `\n## Variables\n${item.variables.map(v => `- \`${v}\``).join('\n')}\n`
+        : '';
+
+      return `---\nname: ${name}\ndescription: "${desc}"\n---\n\n# ${item.titulo || name}\n\n${item.contenido || ''}\n${vars}`;
+    }
+
+    function downloadText(filename, text, mime = 'text/plain') {
+      const blob = new Blob([text], { type: mime + ';charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     typeChips.forEach(chip => {
