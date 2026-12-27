@@ -27,15 +27,9 @@
       padding: 1.5rem 1rem 3rem;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 1.75rem;
-    }
+    header { text-align: center; margin-bottom: 1.75rem; }
 
     .brand {
       display: inline-flex;
@@ -53,30 +47,13 @@
       display: block;
     }
 
-    header h1 {
-      font-size: 2rem;
-      color: var(--accent);
-      margin: 0;
-    }
+    header h1 { font-size: 2rem; color: var(--accent); margin: 0; }
 
-    header p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto;
-    }
+    header p { color: var(--muted); max-width: 620px; margin: 0 auto; }
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      margin-bottom: 1.5rem;
-    }
+    .controls { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
 
-    .search-row {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
+    .search-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
     .search-row input[type="search"] {
       flex: 1;
@@ -88,15 +65,9 @@
       background: var(--surface);
     }
 
-    .type-chips,
-    .chips {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-    }
+    .type-chips, .chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
 
-    .chip,
-    .type-chip {
+    .chip, .type-chip {
       padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -107,18 +78,13 @@
       transition: all 0.15s ease;
     }
 
-    .chip.active,
-    .type-chip.active {
+    .chip.active, .type-chip.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
 
-    .meta-bar {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
+    .meta-bar { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
 
     .grid {
       display: grid;
@@ -139,17 +105,9 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06); }
 
-    .card-badges {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-      font-size: 0.75rem;
-    }
+    .card-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; font-size: 0.75rem; }
 
     .badge {
       padding: 0.18rem 0.55rem;
@@ -166,15 +124,9 @@
       border: 1px solid #f0dda9;
     }
 
-    .card h2 {
-      font-size: 1.05rem;
-      line-height: 1.3;
-    }
+    .card h2 { font-size: 1.05rem; line-height: 1.3; }
 
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .card p { font-size: 0.9rem; color: var(--muted); }
 
     .card-footer {
       display: flex;
@@ -198,12 +150,7 @@
 
     .btn-copy-sm:hover { background: var(--accent-hover); }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 2rem;
-      grid-column: 1 / -1;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 2rem; grid-column: 1 / -1; }
 
     /* Modal */
     .modal-backdrop {
@@ -267,11 +214,7 @@
       margin-bottom: 0.2rem;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-    }
+    .modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
     .btn-primary {
       background: var(--accent);
@@ -308,7 +251,6 @@
 
     .btn-secondary:hover { background: var(--tag-bg); }
 
-    /* Imagen y demo en modal */
     .modal-image-wrap {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -341,7 +283,6 @@
       text-decoration: underline;
     }
 
-    /* Newsletter */
     .newsletter-box {
       max-width: 520px;
       margin: 3rem auto 1.5rem;
@@ -353,12 +294,7 @@
       text-align: center;
     }
 
-    footer {
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 1.5rem;
-    }
+    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
   </style>
 </head>
 <body>
@@ -431,7 +367,7 @@
         <p id="modalVars"></p>
       </div>
 
-      <div class="modal-section">
+      <div class="modal-section" id="modalPromptSection">
         <strong>Prompt / Instrucción</strong>
         <div class="prompt-box" id="modalContenido"></div>
       </div>
@@ -478,6 +414,10 @@
     const modalZipBtn = document.getElementById('modalZipBtn');
     const modalSkillMdBtn = document.getElementById('modalSkillMdBtn');
     let currentPromptText = '';
+
+    function isSkill(item) {
+      return (item.tipo || '').toLowerCase() === 'skill';
+    }
 
     function renderCategoryChips() {
       const cats = [...new Set(items.map(i => i.categoria).filter(Boolean))].sort();
@@ -548,7 +488,8 @@
       filtered.forEach(item => {
         const card = document.createElement('article');
         card.className = 'card';
-        const tipoClass = (item.tipo || '').toLowerCase() === 'skill' ? 'badge skill' : 'badge';
+        const tipoClass = isSkill(item) ? 'badge skill' : 'badge';
+        const actionLabel = isSkill(item) ? 'Descargar' : 'Copiar';
         card.innerHTML = `
           <div>
             <div class="card-badges">
@@ -560,14 +501,18 @@
           </div>
           <div class="card-footer">
             <span>${escapeHtml(item.herramienta || '')}</span>
-            <button class="btn-copy-sm" type="button">Copiar</button>
+            <button class="btn-copy-sm" type="button">${actionLabel}</button>
           </div>
         `;
 
         card.addEventListener('click', (e) => {
           if (e.target.classList.contains('btn-copy-sm')) {
             e.stopPropagation();
-            copyText(item.contenido || '', e.target);
+            if (isSkill(item)) {
+              downloadSkill(item);
+            } else {
+              copyText(item.contenido || '', e.target);
+            }
             return;
           }
           openModal(item);
@@ -579,7 +524,8 @@
 
     function openModal(item) {
       currentPromptText = item.contenido || '';
-      const tipoClass = (item.tipo || '').toLowerCase() === 'skill' ? 'badge skill' : 'badge';
+      const skill = isSkill(item);
+      const tipoClass = skill ? 'badge skill' : 'badge';
       document.getElementById('modalBadges').innerHTML = `
         <span class="${tipoClass}">${escapeHtml(item.tipo || 'prompt')}</span>
         <span class="badge">${escapeHtml(item.categoria || '')}</span>
@@ -590,12 +536,16 @@
       document.getElementById('modalContenido').textContent = currentPromptText;
 
       const vars = (item.variables || []).join(', ');
-      document.getElementById('modalVarsSection').style.display = vars ? 'block' : 'none';
+      document.getElementById('modalVarsSection').style.display = (!skill && vars) ? 'block' : 'none';
       document.getElementById('modalVars').textContent = vars;
+
+      // Prompt box: solo para prompts
+      document.getElementById('modalPromptSection').style.display = skill ? 'none' : 'block';
+      document.getElementById('modalCopyBtn').style.display = skill ? 'none' : '';
 
       const res = item.resultado || {};
 
-      // Imagen estática
+      // Imagen estática (sirve para prompts y skills)
       const imgUrl = (res.imagen_url || '').trim();
       const modalImagenSection = document.getElementById('modalImagenSection');
       const modalImagen = document.getElementById('modalImagen');
@@ -631,7 +581,7 @@
 
       // Descarga de skill: ZIP si es repo de GitHub, SKILL.md si es skill de prompt propio
       const zipUrl = repoZipUrl(item);
-      if (zipUrl) {
+      if (skill && zipUrl) {
         modalZipBtn.href = zipUrl;
         modalZipBtn.style.display = 'inline-flex';
       } else {
@@ -639,7 +589,7 @@
         modalZipBtn.style.display = 'none';
       }
 
-      if ((item.tipo || '').toLowerCase() === 'skill' && !zipUrl) {
+      if (skill && !zipUrl) {
         modalSkillMdBtn.style.display = 'inline-flex';
         modalSkillMdBtn.onclick = () => downloadText(
           (item.slug || 'skill') + '-SKILL.md',
@@ -652,13 +602,13 @@
       }
 
       const extracto = res.extracto || '';
-      document.getElementById('modalResultadoSection').style.display = extracto ? 'block' : 'none';
+      document.getElementById('modalResultadoSection').style.display = (!skill && extracto) ? 'block' : 'none';
       document.getElementById('modalResultado').textContent = extracto;
 
-      document.getElementById('modalParametrosSection').style.display = item.parametros ? 'block' : 'none';
+      document.getElementById('modalParametrosSection').style.display = (!skill && item.parametros) ? 'block' : 'none';
       document.getElementById('modalParametros').textContent = item.parametros || '';
 
-      document.getElementById('modalNoUsarSection').style.display = item.cuando_no_usarlo ? 'block' : 'none';
+      document.getElementById('modalNoUsarSection').style.display = (!skill && item.cuando_no_usarlo) ? 'block' : 'none';
       document.getElementById('modalNoUsar').textContent = item.cuando_no_usarlo || '';
 
       document.getElementById('modalMeta').textContent =
@@ -748,6 +698,15 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadSkill(item) {
+      const zipUrl = repoZipUrl(item);
+      if (zipUrl) {
+        window.open(zipUrl, '_blank', 'noopener');
+        return;
+      }
+      downloadText((item.slug || 'skill') + '-SKILL.md', skillMd(item), 'text/markdown');
     }
 
     typeChips.forEach(chip => {
