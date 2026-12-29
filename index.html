@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TheInputLabs — Prompts y Skills de IA probados </title>
-  <meta name="description" content="Prompts y skills de IA probados para crear, organizar y automatizar. Lo que funciona hoy, listo para copiar o descargar." />
+  <title>TheInputLabs — Prompts y Skills de IA</title>
+  <meta name="description" content="Prompts y skills de IA para crear, organizar y automatizar. Lo que funciona hoy, listo para copiar o descargar." />
   <style>
     :root {
       --bg: #f6f8f6;
@@ -50,11 +50,7 @@
 
     header h1 { font-size: 2rem; color: var(--accent); margin: 0; }
 
-    header p {
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto;
-    }
+    header p { color: var(--muted); max-width: 640px; margin: 0 auto; }
 
     .controls { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
 
@@ -87,6 +83,37 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    .select-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .select-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .select-field label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .select-field select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
     }
 
     .meta-bar { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
@@ -133,27 +160,52 @@
 
     .card p { font-size: 0.9rem; color: var(--muted); }
 
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.5rem;
+    }
+
+    .card-meta strong { color: var(--text); }
+
     .card-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      gap: 0.5rem;
+      font-size: 0.78rem;
       color: var(--muted);
       padding-top: 0.5rem;
       border-top: 1px solid var(--border);
+      flex-wrap: wrap;
     }
 
-    .btn-copy-sm {
-      background: var(--accent);
-      color: #fff;
+    .card-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy-sm, .btn-link-sm {
       border: none;
       border-radius: 6px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.78rem;
       cursor: pointer;
+      font-weight: 600;
     }
 
+    .btn-copy-sm { background: var(--accent); color: #fff; }
     .btn-copy-sm:hover { background: var(--accent-hover); }
+
+    .btn-link-sm {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-link-sm:hover { background: var(--tag-bg); }
 
     .empty { text-align: center; color: var(--muted); padding: 2rem; grid-column: 1 / -1; }
 
@@ -300,18 +352,18 @@
       text-align: center;
     }
 
+    .newsletter-box h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
     .newsletter-kicker {
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.35rem;
-    }
-
-    .newsletter-box h2 {
-      font-size: 1.35rem;
-      color: var(--accent);
       margin-bottom: 0.9rem;
     }
 
@@ -354,19 +406,28 @@
         <img src="logo.png" alt="Logo TheInputLabs" class="brand-logo" onerror="this.style.display='none'" />
         <h1>TheInputLabs</h1>
       </div>
-      <p>Prompts y skills de IA probados en español para crear, organizar y automatizar. Sin humo: lo que funciona hoy, listo para copiar o descargar.</p>
+      <p>Prompts y skills de IA para crear, organizar y automatizar. Lo que funciona hoy, listo para copiar o descargar.</p>
     </header>
 
     <section class="controls" aria-label="Filtros del catálogo">
       <div class="search-row">
-        <input id="searchInput" type="search" placeholder="Buscar por título, problema o etiqueta..." />
+        <input id="searchInput" type="search" placeholder="Buscar por título, uso o etiqueta..." />
       </div>
       <div class="type-chips" id="typeChips" aria-label="Filtrar por tipo">
         <button class="type-chip active" type="button" data-type="todos">Todos los tipos</button>
         <button class="type-chip" type="button" data-type="prompt">Prompts</button>
         <button class="type-chip" type="button" data-type="skill">Skills</button>
       </div>
-      <div class="chips" id="categoryChips" aria-label="Filtrar por categoría"></div>
+      <div class="select-row">
+        <div class="select-field">
+          <label for="categorySelect">Categoría</label>
+          <select id="categorySelect"></select>
+        </div>
+        <div class="select-field">
+          <label for="iaSelect">IA / Herramienta</label>
+          <select id="iaSelect"></select>
+        </div>
+      </div>
     </section>
 
     <div class="meta-bar" id="metaBar">Cargando catálogo...</div>
@@ -374,8 +435,8 @@
     <main class="grid" id="catalogGrid"></main>
 
     <section class="newsletter-box" aria-label="Newsletter Labs Notes">
-      <p class="newsletter-kicker">Newsletter gratuita · 1 correo por semana</p>
       <h2>Suscríbete a Labs Notes</h2>
+      <p class="newsletter-kicker">Newsletter gratuita · 1 correo a la semana</p>
 
       <div class="newsletter-sections">
         <div><strong>Noticias de IA</strong>Cambios que sí afectan tu forma de trabajar.</div>
@@ -428,12 +489,13 @@
       </div>
 
       <div class="modal-section" id="modalPromptSection">
-        <strong>Prompt / Instrucción</strong>
+        <strong id="modalPromptLabel">Prompt / Instrucción</strong>
         <div class="prompt-box" id="modalContenido"></div>
       </div>
 
       <div class="modal-actions">
         <button class="btn-primary" id="modalCopyBtn">Copiar prompt</button>
+        <button class="btn-secondary" id="modalCopyLinkBtn" style="display:none;">Copiar link</button>
         <a class="btn-primary" id="modalZipBtn" style="display:none; background:#8a6612;" target="_blank" rel="noopener">Descargar skill (ZIP)</a>
         <button class="btn-secondary" id="modalSkillMdBtn" style="display:none;">Descargar SKILL.md</button>
       </div>
@@ -441,6 +503,11 @@
       <div class="modal-section" id="modalResultadoSection">
         <strong>Resultado esperado</strong>
         <p id="modalResultado"></p>
+      </div>
+
+      <div class="modal-section" id="modalCuandoUsarSection">
+        <strong>Cuándo usarlo</strong>
+        <p id="modalCuandoUsar"></p>
       </div>
 
       <div class="modal-section" id="modalParametrosSection">
@@ -461,50 +528,69 @@
     let items = [];
     let activeCategory = 'todas';
     let activeType = 'todos';
+    let activeIA = 'todas';
 
     const grid = document.getElementById('catalogGrid');
     const metaBar = document.getElementById('metaBar');
     const searchInput = document.getElementById('searchInput');
     const typeChips = document.querySelectorAll('.type-chip');
-    const categoryChipsContainer = document.getElementById('categoryChips');
+    const categorySelect = document.getElementById('categorySelect');
+    const iaSelect = document.getElementById('iaSelect');
 
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalClose = document.getElementById('modalClose');
     const modalCopyBtn = document.getElementById('modalCopyBtn');
+    const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
     const modalZipBtn = document.getElementById('modalZipBtn');
     const modalSkillMdBtn = document.getElementById('modalSkillMdBtn');
     let currentPromptText = '';
+    let currentLinkText = '';
 
     function isSkill(item) {
       return (item.tipo || '').toLowerCase() === 'skill';
     }
 
-    function renderCategoryChips() {
+    function itemIAs(item) {
+      if (Array.isArray(item.ia) && item.ia.length) return item.ia.map(x => String(x).toLowerCase());
+      const raw = ((item.herramienta || '') + ' ' + (item.contenido || '') + ' ' + ((item.tags || []).join(' '))).toLowerCase();
+      const found = [];
+      if (raw.includes('claude code') || raw.includes('github skill') || raw.includes('github')) found.push('claude code / github');
+      if (raw.includes('claude') && !found.includes('claude')) found.push('claude');
+      if (raw.includes('chatgpt') || raw.includes('gpt')) found.push('chatgpt');
+      if (raw.includes('gemini')) found.push('gemini');
+      return found.length ? found : ['otras'];
+    }
+
+    function renderSelectors() {
       const cats = [...new Set(items.map(i => i.categoria).filter(Boolean))].sort();
-      if (!cats.includes(activeCategory) && activeCategory !== 'todas') activeCategory = 'todas';
-
-      categoryChipsContainer.innerHTML = '';
-
-      const addChip = (value, label) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip' + (activeCategory === value ? ' active' : '');
-        b.dataset.cat = value;
-        b.textContent = label;
-        b.addEventListener('click', () => {
-          categoryChipsContainer.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-          b.classList.add('active');
-          activeCategory = value;
-          render();
-        });
-        categoryChipsContainer.appendChild(b);
-      };
-
-      addChip('todas', 'Todas');
+      categorySelect.innerHTML = '';
+      const allCat = document.createElement('option');
+      allCat.value = 'todas'; allCat.textContent = 'Todas las categorías';
+      categorySelect.appendChild(allCat);
       cats.forEach(cat => {
-        const label = cat.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        addChip(cat, label);
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        categorySelect.appendChild(opt);
       });
+      categorySelect.value = cats.includes(activeCategory) ? activeCategory : 'todas';
+      activeCategory = categorySelect.value;
+
+      const iaSet = new Set(['claude', 'chatgpt', 'gemini', 'claude code / github']);
+      items.forEach(i => itemIAs(i).forEach(x => iaSet.add(x)));
+      const ias = [...iaSet].sort();
+      iaSelect.innerHTML = '';
+      const allIA = document.createElement('option');
+      allIA.value = 'todas'; allIA.textContent = 'Todas las IA';
+      iaSelect.appendChild(allIA);
+      ias.forEach(x => {
+        const opt = document.createElement('option');
+        opt.value = x;
+        opt.textContent = x.replace(/\b\w/g, l => l.toUpperCase());
+        iaSelect.appendChild(opt);
+      });
+      iaSelect.value = ias.includes(activeIA) ? activeIA : 'todas';
+      activeIA = iaSelect.value;
     }
 
     async function loadCatalog() {
@@ -512,7 +598,7 @@
         const res = await fetch('data.json?v=' + Date.now());
         if (!res.ok) throw new Error('No se pudo cargar data.json');
         items = await res.json();
-        renderCategoryChips();
+        renderSelectors();
         render();
       } catch (err) {
         metaBar.textContent = 'Error cargando data.json';
@@ -526,15 +612,19 @@
       const filtered = items.filter(item => {
         const matchCat = activeCategory === 'todas' || (item.categoria || '').toLowerCase() === activeCategory;
         const matchTipo = activeType === 'todos' || (item.tipo || '').toLowerCase() === activeType;
+        const matchIA = activeIA === 'todas' || itemIAs(item).includes(activeIA);
         const text = [
           item.titulo,
           item.resumen,
+          item.cuando_usar,
+          item.parametros,
           item.contenido,
           item.categoria,
+          item.herramienta,
           (item.tags || []).join(' ')
         ].join(' ').toLowerCase();
         const matchQ = !q || text.includes(q);
-        return matchCat && matchTipo && matchQ;
+        return matchCat && matchTipo && matchIA && matchQ;
       });
 
       metaBar.textContent = `Mostrando ${filtered.length} de ${items.length} fichas`;
@@ -548,243 +638,13 @@
       filtered.forEach(item => {
         const card = document.createElement('article');
         card.className = 'card';
-        const tipoClass = isSkill(item) ? 'badge skill' : 'badge';
-        const actionLabel = isSkill(item) ? 'Descargar' : 'Copiar';
+        const skill = isSkill(item);
+        const tipoClass = skill ? 'badge skill' : 'badge';
+        const linkUrl = repoUrl(item);
+        const cuando = item.cuando_usar || item.parametros || '';
+
         card.innerHTML = `
           <div>
             <div class="card-badges">
               <span class="${tipoClass}">${escapeHtml(item.tipo || 'prompt')}</span>
-              <span class="badge">${escapeHtml(item.categoria || '')}</span>
-            </div>
-            <h2 style="margin-top:0.55rem;">${escapeHtml(item.titulo || '')}</h2>
-            <p style="margin-top:0.35rem;">${escapeHtml(item.resumen || '')}</p>
-          </div>
-          <div class="card-footer">
-            <span>${escapeHtml(item.herramienta || '')}</span>
-            <button class="btn-copy-sm" type="button">${actionLabel}</button>
-          </div>
-        `;
-
-        card.addEventListener('click', (e) => {
-          if (e.target.classList.contains('btn-copy-sm')) {
-            e.stopPropagation();
-            if (isSkill(item)) {
-              downloadSkill(item);
-            } else {
-              copyText(item.contenido || '', e.target);
-            }
-            return;
-          }
-          openModal(item);
-        });
-
-        grid.appendChild(card);
-      });
-    }
-
-    function openModal(item) {
-      currentPromptText = item.contenido || '';
-      const skill = isSkill(item);
-      const tipoClass = skill ? 'badge skill' : 'badge';
-      document.getElementById('modalBadges').innerHTML = `
-        <span class="${tipoClass}">${escapeHtml(item.tipo || 'prompt')}</span>
-        <span class="badge">${escapeHtml(item.categoria || '')}</span>
-        ${item.dificultad ? `<span class="badge">${escapeHtml(item.dificultad)}</span>` : ''}
-      `;
-      document.getElementById('modalTitle').textContent = item.titulo || '';
-      document.getElementById('modalResumen').textContent = item.resumen || '';
-      document.getElementById('modalContenido').textContent = currentPromptText;
-
-      const vars = (item.variables || []).join(', ');
-      document.getElementById('modalVarsSection').style.display = (!skill && vars) ? 'block' : 'none';
-      document.getElementById('modalVars').textContent = vars;
-
-      document.getElementById('modalPromptSection').style.display = skill ? 'none' : 'block';
-      document.getElementById('modalCopyBtn').style.display = skill ? 'none' : '';
-
-      const res = item.resultado || {};
-
-      const imgUrl = (res.imagen_url || '').trim();
-      const modalImagenSection = document.getElementById('modalImagenSection');
-      const modalImagen = document.getElementById('modalImagen');
-      if (imgUrl) {
-        modalImagen.onerror = () => {
-          modalImagenSection.style.display = 'none';
-          modalImagen.removeAttribute('src');
-        };
-        modalImagen.alt = res.alt || item.titulo || 'Vista previa';
-        modalImagen.src = imgUrl;
-        modalImagenSection.style.display = 'block';
-      } else {
-        modalImagen.onerror = null;
-        modalImagen.removeAttribute('src');
-        modalImagen.alt = '';
-        modalImagenSection.style.display = 'none';
-      }
-
-      const demoUrl = (res.demo_url || '').trim();
-      const modalDemoSection = document.getElementById('modalDemoSection');
-      const modalDemoFrame = document.getElementById('modalDemoFrame');
-      const modalDemoLink = document.getElementById('modalDemoLink');
-      if (demoUrl) {
-        modalDemoFrame.src = demoUrl;
-        modalDemoLink.href = demoUrl;
-        modalDemoSection.style.display = 'block';
-      } else {
-        modalDemoFrame.src = 'about:blank';
-        modalDemoLink.removeAttribute('href');
-        modalDemoSection.style.display = 'none';
-      }
-
-      const zipUrl = repoZipUrl(item);
-      if (skill && zipUrl) {
-        modalZipBtn.href = zipUrl;
-        modalZipBtn.style.display = 'inline-flex';
-      } else {
-        modalZipBtn.removeAttribute('href');
-        modalZipBtn.style.display = 'none';
-      }
-
-      if (skill && !zipUrl) {
-        modalSkillMdBtn.style.display = 'inline-flex';
-        modalSkillMdBtn.onclick = () => downloadText(
-          (item.slug || 'skill') + '-SKILL.md',
-          skillMd(item),
-          'text/markdown'
-        );
-      } else {
-        modalSkillMdBtn.style.display = 'none';
-        modalSkillMdBtn.onclick = null;
-      }
-
-      const extracto = res.extracto || '';
-      document.getElementById('modalResultadoSection').style.display = (!skill && extracto) ? 'block' : 'none';
-      document.getElementById('modalResultado').textContent = extracto;
-
-      document.getElementById('modalParametrosSection').style.display = (!skill && item.parametros) ? 'block' : 'none';
-      document.getElementById('modalParametros').textContent = item.parametros || '';
-
-      document.getElementById('modalNoUsarSection').style.display = (!skill && item.cuando_no_usarlo) ? 'block' : 'none';
-      document.getElementById('modalNoUsar').textContent = item.cuando_no_usarlo || '';
-
-      document.getElementById('modalMeta').textContent =
-        `Herramienta: ${item.herramienta || 'IA'} · Actualizado: ${item.actualizado || '-'} · Fuente: ${item.fuente || '-'}`;
-
-      modalCopyBtn.textContent = 'Copiar prompt';
-      document.body.style.overflow = 'hidden';
-      modalBackdrop.classList.add('open');
-    }
-
-    function closeModal() {
-      modalBackdrop.classList.remove('open');
-      document.body.style.overflow = '';
-      const modalDemoFrame = document.getElementById('modalDemoFrame');
-      if (modalDemoFrame) modalDemoFrame.src = 'about:blank';
-    }
-
-    function copyText(text, btn) {
-      const done = () => {
-        const original = btn.textContent;
-        btn.textContent = '¡Copiado!';
-        setTimeout(() => { btn.textContent = original; }, 1400);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else {
-        fallbackCopy(text, done);
-      }
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); cb(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function repoZipUrl(item) {
-      const explicit = (item.resultado && item.resultado.zip_url) || item.zip_url;
-      if (explicit) return String(explicit).trim();
-
-      const hay = [item.fuente, item.contenido].filter(Boolean).join('\n');
-      const m = hay.match(/https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);
-      if (!m) return '';
-
-      const owner = m[1];
-      const repo = m[2].replace(/\.git$/i, '').replace(/[.,;:)]+$/, '');
-      if (['blob', 'tree', 'raw', 'issues', 'pull', 'releases', 'archive'].includes(repo.toLowerCase())) return '';
-
-      return `https://github.com/${owner}/${repo}/archive/HEAD.zip`;
-    }
-
-    function skillMd(item) {
-      const name = String(item.slug || item.id || 'skill')
-        .toLowerCase()
-        .replace(/[^a-z0-9-]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-
-      const desc = String(item.resumen || '')
-        .replace(/\s+/g, ' ')
-        .replace(/"/g, '\\"');
-
-      const vars = (item.variables || []).length
-        ? `\n## Variables\n${item.variables.map(v => `- \`${v}\``).join('\n')}\n`
-        : '';
-
-      return `---\nname: ${name}\ndescription: "${desc}"\n---\n\n# ${item.titulo || name}\n\n${item.contenido || ''}\n${vars}`;
-    }
-
-    function downloadText(filename, text, mime = 'text/plain') {
-      const blob = new Blob([text], { type: mime + ';charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function downloadSkill(item) {
-      const zipUrl = repoZipUrl(item);
-      if (zipUrl) {
-        window.open(zipUrl, '_blank', 'noopener');
-        return;
-      }
-      downloadText((item.slug || 'skill') + '-SKILL.md', skillMd(item), 'text/markdown');
-    }
-
-    typeChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        typeChips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        activeType = chip.dataset.type;
-        render();
-      });
-    });
-
-    searchInput.addEventListener('input', render);
-    modalClose.addEventListener('click', closeModal);
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
-    });
-    modalCopyBtn.addEventListener('click', () => copyText(currentPromptText, modalCopyBtn));
-
-    loadCatalog();
-  </script>
-</body>
-</html>
+              <span class="badge">${escapeHtml(item
