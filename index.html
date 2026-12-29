@@ -17,9 +17,7 @@
       --gold: #c99a2e;
       --tag-bg: #edf3ee;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -27,11 +25,8 @@
       line-height: 1.5;
       padding: 1.5rem 1rem 3rem;
     }
-
     .container { max-width: 1120px; margin: 0 auto; }
-
     header { text-align: center; margin-bottom: 1.75rem; }
-
     .brand {
       display: inline-flex;
       align-items: center;
@@ -40,22 +35,12 @@
       margin-bottom: 0.45rem;
       flex-wrap: wrap;
     }
-
-    .brand-logo {
-      height: 46px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
+    .brand-logo { height: 46px; width: auto; object-fit: contain; display: block; }
     header h1 { font-size: 2rem; color: var(--accent); margin: 0; }
-
     header p { color: var(--muted); max-width: 640px; margin: 0 auto; }
 
     .controls { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
-
     .search-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-
     .search-row input[type="search"] {
       flex: 1;
       min-width: 220px;
@@ -65,10 +50,8 @@
       font-size: 0.95rem;
       background: var(--surface);
     }
-
-    .type-chips, .chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-
-    .chip, .type-chip {
+    .type-chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .type-chip {
       padding: 0.4rem 0.85rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -76,27 +59,15 @@
       color: var(--text);
       font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .chip.active, .type-chip.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .type-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .select-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 0.6rem;
     }
-
-    .select-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
+    .select-field { display: flex; flex-direction: column; gap: 0.25rem; }
     .select-field label {
       font-size: 0.75rem;
       font-weight: 700;
@@ -104,7 +75,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-
     .select-field select {
       width: 100%;
       padding: 0.6rem 0.75rem;
@@ -123,7 +93,6 @@
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1rem;
     }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -134,13 +103,8 @@
       justify-content: space-between;
       gap: 0.75rem;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06); }
-
     .card-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; font-size: 0.75rem; }
-
     .badge {
       padding: 0.18rem 0.55rem;
       border-radius: 999px;
@@ -149,27 +113,18 @@
       font-weight: 600;
       text-transform: capitalize;
     }
-
-    .badge.skill {
-      background: #fdf6e4;
-      color: #8a6612;
-      border: 1px solid #f0dda9;
-    }
-
+    .badge.skill { background: #fdf6e4; color: #8a6612; border: 1px solid #f0dda9; }
     .card h2 { font-size: 1.05rem; line-height: 1.3; }
-
     .card p { font-size: 0.9rem; color: var(--muted); }
-
     .card-meta {
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.4;
       border-top: 1px dashed var(--border);
       padding-top: 0.5rem;
+      margin-top: 0.5rem;
     }
-
     .card-meta strong { color: var(--text); }
-
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -181,13 +136,7 @@
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
-
-    .card-actions {
-      display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-    }
-
+    .card-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
     .btn-copy-sm, .btn-link-sm {
       border: none;
       border-radius: 6px;
@@ -196,17 +145,10 @@
       cursor: pointer;
       font-weight: 600;
     }
-
     .btn-copy-sm { background: var(--accent); color: #fff; }
     .btn-copy-sm:hover { background: var(--accent-hover); }
-
-    .btn-link-sm {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
+    .btn-link-sm { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
     .btn-link-sm:hover { background: var(--tag-bg); }
-
     .empty { text-align: center; color: var(--muted); padding: 2rem; grid-column: 1 / -1; }
 
     /* Modal */
@@ -220,9 +162,7 @@
       padding: 1rem;
       z-index: 50;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
       background: var(--surface);
       border-radius: 14px;
@@ -236,7 +176,6 @@
       flex-direction: column;
       gap: 1rem;
     }
-
     .modal-close {
       position: absolute;
       top: 1rem;
@@ -250,9 +189,7 @@
       cursor: pointer;
       color: var(--text);
     }
-
     .modal h2 { padding-right: 2.2rem; font-size: 1.3rem; }
-
     .prompt-box {
       background: #f2f5f2;
       border: 1px solid var(--border);
@@ -263,16 +200,13 @@
       font-size: 0.88rem;
       line-height: 1.45;
     }
-
     .modal-section strong {
       display: block;
       font-size: 0.85rem;
       color: var(--accent);
       margin-bottom: 0.2rem;
     }
-
     .modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
-
     .btn-primary {
       background: var(--accent);
       color: #fff;
@@ -283,15 +217,7 @@
       cursor: pointer;
       font-weight: 600;
     }
-
-    .btn-primary:hover { background: var(--accent-hover); }
-
-    a.btn-primary {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-
+    a.btn-primary { text-decoration: none; display: inline-flex; align-items: center; }
     .btn-secondary {
       background: transparent;
       color: var(--accent);
@@ -305,16 +231,12 @@
       display: inline-flex;
       align-items: center;
     }
-
-    .btn-secondary:hover { background: var(--tag-bg); }
-
     .modal-image-wrap {
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
       background: #f2f5f2;
     }
-
     .modal-image-wrap img {
       display: block;
       width: 100%;
@@ -322,7 +244,6 @@
       object-fit: contain;
       background: #f2f5f2;
     }
-
     .demo-wrap iframe {
       width: 100%;
       height: 380px;
@@ -331,7 +252,6 @@
       background: #fff;
       display: block;
     }
-
     .btn-link {
       display: inline-block;
       margin-top: 0.45rem;
@@ -351,13 +271,7 @@
       border-radius: 12px;
       text-align: center;
     }
-
-    .newsletter-box h2 {
-      font-size: 1.35rem;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-
+    .newsletter-box h2 { font-size: 1.35rem; color: var(--accent); margin-bottom: 0.25rem; }
     .newsletter-kicker {
       font-size: 0.75rem;
       font-weight: 700;
@@ -366,7 +280,6 @@
       color: var(--gold);
       margin-bottom: 0.9rem;
     }
-
     .newsletter-sections {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -375,7 +288,6 @@
       margin: 0 auto 1rem;
       max-width: 520px;
     }
-
     .newsletter-sections div {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -384,18 +296,13 @@
       font-size: 0.8rem;
       color: var(--text);
     }
-
     .newsletter-sections strong {
       display: block;
       font-size: 0.78rem;
       color: var(--accent);
       margin-bottom: 0.1rem;
     }
-
-    @media (max-width: 480px) {
-      .newsletter-sections { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 480px) { .newsletter-sections { grid-template-columns: 1fr; } }
     footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
   </style>
 </head>
@@ -421,17 +328,20 @@
       <div class="select-row">
         <div class="select-field">
           <label for="categorySelect">Categoría</label>
-          <select id="categorySelect"></select>
+          <select id="categorySelect">
+            <option value="todas">Todas las categorías</option>
+          </select>
         </div>
         <div class="select-field">
           <label for="iaSelect">IA / Herramienta</label>
-          <select id="iaSelect"></select>
+          <select id="iaSelect">
+            <option value="todas">Todas las IA</option>
+          </select>
         </div>
       </div>
     </section>
 
     <div class="meta-bar" id="metaBar">Cargando catálogo...</div>
-
     <main class="grid" id="catalogGrid"></main>
 
     <section class="newsletter-box" aria-label="Newsletter Labs Notes">
@@ -525,95 +435,132 @@
   </div>
 
   <script>
-    let items = [];
-    let activeCategory = 'todas';
-    let activeType = 'todos';
-    let activeIA = 'todas';
+    var items = [];
+    var activeCategory = 'todas';
+    var activeType = 'todos';
+    var activeIA = 'todas';
 
-    const grid = document.getElementById('catalogGrid');
-    const metaBar = document.getElementById('metaBar');
-    const searchInput = document.getElementById('searchInput');
-    const typeChips = document.querySelectorAll('.type-chip');
-    const categorySelect = document.getElementById('categorySelect');
-    const iaSelect = document.getElementById('iaSelect');
+    var grid = document.getElementById('catalogGrid');
+    var metaBar = document.getElementById('metaBar');
+    var searchInput = document.getElementById('searchInput');
+    var typeChips = document.querySelectorAll('.type-chip');
+    var categorySelect = document.getElementById('categorySelect');
+    var iaSelect = document.getElementById('iaSelect');
 
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const modalClose = document.getElementById('modalClose');
-    const modalCopyBtn = document.getElementById('modalCopyBtn');
-    const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
-    const modalZipBtn = document.getElementById('modalZipBtn');
-    const modalSkillMdBtn = document.getElementById('modalSkillMdBtn');
-    let currentPromptText = '';
-    let currentLinkText = '';
+    var modalBackdrop = document.getElementById('modalBackdrop');
+    var modalClose = document.getElementById('modalClose');
+    var modalCopyBtn = document.getElementById('modalCopyBtn');
+    var modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
+    var modalZipBtn = document.getElementById('modalZipBtn');
+    var modalSkillMdBtn = document.getElementById('modalSkillMdBtn');
+    var currentPromptText = '';
+    var currentLinkText = '';
+
+    window.addEventListener('error', function (e) {
+      if (metaBar && metaBar.textContent === 'Cargando catálogo...') {
+        metaBar.textContent = 'Error de script: ' + (e.message || 'desconocido');
+      }
+    });
 
     function isSkill(item) {
-      return (item.tipo || '').toLowerCase() === 'skill';
+      return String(item.tipo || '').toLowerCase() === 'skill';
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+      });
     }
 
     function itemIAs(item) {
-      if (Array.isArray(item.ia) && item.ia.length) return item.ia.map(x => String(x).toLowerCase());
-      const raw = ((item.herramienta || '') + ' ' + (item.contenido || '') + ' ' + ((item.tags || []).join(' '))).toLowerCase();
-      const found = [];
-      if (raw.includes('claude code') || raw.includes('github skill') || raw.includes('github')) found.push('claude code / github');
-      if (raw.includes('claude') && !found.includes('claude')) found.push('claude');
-      if (raw.includes('chatgpt') || raw.includes('gpt')) found.push('chatgpt');
-      if (raw.includes('gemini')) found.push('gemini');
+      if (Array.isArray(item.ia) && item.ia.length) {
+        return item.ia.map(function (x) { return String(x).toLowerCase(); });
+      }
+      var raw = String((item.herramienta || '') + ' ' + (item.contenido || '') + ' ' + ((item.tags || []).join(' '))).toLowerCase();
+      var found = [];
+      if (raw.indexOf('claude code') !== -1 || raw.indexOf('github') !== -1) found.push('claude code / github');
+      if (raw.indexOf('claude') !== -1 && found.indexOf('claude') === -1) found.push('claude');
+      if (raw.indexOf('chatgpt') !== -1 || raw.indexOf('gpt') !== -1) found.push('chatgpt');
+      if (raw.indexOf('gemini') !== -1) found.push('gemini');
       return found.length ? found : ['otras'];
     }
 
-    function renderSelectors() {
-      const cats = [...new Set(items.map(i => i.categoria).filter(Boolean))].sort();
-      categorySelect.innerHTML = '';
-      const allCat = document.createElement('option');
-      allCat.value = 'todas'; allCat.textContent = 'Todas las categorías';
-      categorySelect.appendChild(allCat);
-      cats.forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        categorySelect.appendChild(opt);
-      });
-      categorySelect.value = cats.includes(activeCategory) ? activeCategory : 'todas';
-      activeCategory = categorySelect.value;
-
-      const iaSet = new Set(['claude', 'chatgpt', 'gemini', 'claude code / github']);
-      items.forEach(i => itemIAs(i).forEach(x => iaSet.add(x)));
-      const ias = [...iaSet].sort();
-      iaSelect.innerHTML = '';
-      const allIA = document.createElement('option');
-      allIA.value = 'todas'; allIA.textContent = 'Todas las IA';
-      iaSelect.appendChild(allIA);
-      ias.forEach(x => {
-        const opt = document.createElement('option');
-        opt.value = x;
-        opt.textContent = x.replace(/\b\w/g, l => l.toUpperCase());
-        iaSelect.appendChild(opt);
-      });
-      iaSelect.value = ias.includes(activeIA) ? activeIA : 'todas';
-      activeIA = iaSelect.value;
+    function repoUrl(item) {
+      var res = item.resultado || {};
+      var explicit = res.repo_url || res.link_url || item.repo_url || item.link_url;
+      if (explicit) return String(explicit).trim();
+      var hay = String((item.fuente || '') + '\n' + (item.contenido || ''));
+      var m = hay.match(/https?:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/);
+      if (m) return m[0].replace(/[.,;:)]+$/, '');
+      if (isSkill(item) && item.fuente && /^https?:\/\//.test(item.fuente)) {
+        return String(item.fuente).trim();
+      }
+      return '';
     }
 
-    async function loadCatalog() {
-      try {
-        const res = await fetch('data.json?v=' + Date.now());
-        if (!res.ok) throw new Error('No se pudo cargar data.json');
-        items = await res.json();
-        renderSelectors();
-        render();
-      } catch (err) {
-        metaBar.textContent = 'Error cargando data.json';
-        grid.innerHTML = '<div class="empty">No se pudo cargar el archivo <code>data.json</code>. Verifica que exista en la misma carpeta que <code>index.html</code> y que sea un JSON válido.</div>';
+    function repoZipUrl(item) {
+      var res = item.resultado || {};
+      var explicit = res.zip_url || item.zip_url;
+      if (explicit) return String(explicit).trim();
+      var url = repoUrl(item);
+      var m = url.match(/^https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);
+      if (!m) return '';
+      var owner = m[1];
+      var repo = m[2].replace(/\.git$/i, '');
+      return 'https://github.com/' + owner + '/' + repo + '/archive/HEAD.zip';
+    }
+
+    function renderSelectors() {
+      var cats = [];
+      for (var i = 0; i < items.length; i++) {
+        var c = items[i].categoria;
+        if (c && cats.indexOf(c) === -1) cats.push(c);
       }
+      cats.sort();
+      categorySelect.innerHTML = '';
+      var allCat = document.createElement('option');
+      allCat.value = 'todas';
+      allCat.textContent = 'Todas las categorías';
+      categorySelect.appendChild(allCat);
+      for (var j = 0; j < cats.length; j++) {
+        var opt = document.createElement('option');
+        opt.value = cats[j];
+        opt.textContent = cats[j].replace(/-/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+        categorySelect.appendChild(opt);
+      }
+      if (cats.indexOf(activeCategory) === -1) activeCategory = 'todas';
+      categorySelect.value = activeCategory;
+
+      var iaSet = ['claude', 'chatgpt', 'gemini', 'claude code / github'];
+      for (var k = 0; k < items.length; k++) {
+        var arr = itemIAs(items[k]);
+        for (var a = 0; a < arr.length; a++) {
+          if (iaSet.indexOf(arr[a]) === -1) iaSet.push(arr[a]);
+        }
+      }
+      iaSet.sort();
+      iaSelect.innerHTML = '';
+      var allIA = document.createElement('option');
+      allIA.value = 'todas';
+      allIA.textContent = 'Todas las IA';
+      iaSelect.appendChild(allIA);
+      for (var n = 0; n < iaSet.length; n++) {
+        var o = document.createElement('option');
+        o.value = iaSet[n];
+        o.textContent = iaSet[n].replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+        iaSelect.appendChild(o);
+      }
+      if (iaSet.indexOf(activeIA) === -1) activeIA = 'todas';
+      iaSelect.value = activeIA;
     }
 
     function render() {
-      const q = searchInput.value.trim().toLowerCase();
-
-      const filtered = items.filter(item => {
-        const matchCat = activeCategory === 'todas' || (item.categoria || '').toLowerCase() === activeCategory;
-        const matchTipo = activeType === 'todos' || (item.tipo || '').toLowerCase() === activeType;
-        const matchIA = activeIA === 'todas' || itemIAs(item).includes(activeIA);
-        const text = [
+      var q = searchInput.value.trim().toLowerCase();
+      var filtered = items.filter(function (item) {
+        var matchCat = activeCategory === 'todas' || String(item.categoria || '').toLowerCase() === activeCategory;
+        var matchTipo = activeType === 'todos' || String(item.tipo || '').toLowerCase() === activeType;
+        var matchIA = activeIA === 'todas' || itemIAs(item).indexOf(activeIA) !== -1;
+        var text = [
           item.titulo,
           item.resumen,
           item.cuando_usar,
@@ -623,11 +570,11 @@
           item.herramienta,
           (item.tags || []).join(' ')
         ].join(' ').toLowerCase();
-        const matchQ = !q || text.includes(q);
+        var matchQ = !q || text.indexOf(q) !== -1;
         return matchCat && matchTipo && matchIA && matchQ;
       });
 
-      metaBar.textContent = `Mostrando ${filtered.length} de ${items.length} fichas`;
+      metaBar.textContent = 'Mostrando ' + filtered.length + ' de ' + items.length + ' fichas';
 
       if (filtered.length === 0) {
         grid.innerHTML = '<div class="empty">No hay fichas que coincidan con tu filtro.</div>';
@@ -635,16 +582,270 @@
       }
 
       grid.innerHTML = '';
-      filtered.forEach(item => {
-        const card = document.createElement('article');
+      filtered.forEach(function (item) {
+        var card = document.createElement('article');
         card.className = 'card';
-        const skill = isSkill(item);
-        const tipoClass = skill ? 'badge skill' : 'badge';
-        const linkUrl = repoUrl(item);
-        const cuando = item.cuando_usar || item.parametros || '';
+        var skill = isSkill(item);
+        var tipoClass = skill ? 'badge skill' : 'badge';
+        var linkUrl = repoUrl(item);
+        var cuando = item.cuando_usar || item.parametros || '';
 
-        card.innerHTML = `
-          <div>
-            <div class="card-badges">
-              <span class="${tipoClass}">${escapeHtml(item.tipo || 'prompt')}</span>
-              <span class="badge">${escapeHtml(item
+        var cuandoHtml = cuando
+          ? '<div class="card-meta"><strong>Cuándo usar:</strong> ' + escapeHtml(cuando) + '</div>'
+          : '';
+        var linkBtnHtml = linkUrl
+          ? '<button class="btn-link-sm" type="button" data-action="link">Copiar link</button>'
+          : '';
+        var mainBtnLabel = skill ? 'Descargar' : 'Copiar';
+        var mainBtnAction = skill ? 'download' : 'copy';
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="card-badges">' +
+              '<span class="' + tipoClass + '">' + escapeHtml(item.tipo || 'prompt') + '</span>' +
+              '<span class="badge">' + escapeHtml(item.categoria || '') + '</span>' +
+            '</div>' +
+            '<h2 style="margin-top:0.55rem;">' + escapeHtml(item.titulo || '') + '</h2>' +
+            '<p style="margin-top:0.35rem;">' + escapeHtml(item.resumen || '') + '</p>' +
+            cuandoHtml +
+          '</div>' +
+          '<div class="card-footer">' +
+            '<span>' + escapeHtml(item.herramienta || '') + '</span>' +
+            '<div class="card-actions">' +
+              linkBtnHtml +
+              '<button class="btn-copy-sm" type="button" data-action="' + mainBtnAction + '">' + mainBtnLabel + '</button>' +
+            '</div>' +
+          '</div>';
+
+        card.addEventListener('click', function (e) {
+          var btn = e.target.closest('button');
+          if (btn) {
+            e.stopPropagation();
+            var action = btn.getAttribute('data-action');
+            if (action === 'link') {
+              copyText(linkUrl, btn);
+            } else if (action === 'download') {
+              downloadSkill(item);
+            } else {
+              copyText(item.contenido || '', btn);
+            }
+            return;
+          }
+          openModal(item);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function skillMd(item) {
+      var name = String(item.slug || item.id || 'skill')
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      var desc = String(item.resumen || '').replace(/\s+/g, ' ').replace(/"/g, '\\"');
+      return '---\nname: ' + name + '\ndescription: "' + desc + '"\n---\n\n# ' + (item.titulo || name) + '\n\n' + (item.contenido || '') + '\n';
+    }
+
+    function downloadText(filename, text, mime) {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function downloadSkill(item) {
+      var zipUrl = repoZipUrl(item);
+      if (zipUrl) {
+        window.open(zipUrl, '_blank', 'noopener');
+        return;
+      }
+      downloadText((item.slug || 'skill') + '-SKILL.md', skillMd(item), 'text/markdown');
+    }
+
+    function copyText(text, btn) {
+      var done = function () {
+        var original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(function () { btn.textContent = original; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); cb(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openModal(item) {
+      currentPromptText = item.contenido || '';
+      var skill = isSkill(item);
+      var linkUrl = repoUrl(item);
+      currentLinkText = linkUrl;
+
+      var tipoClass = skill ? 'badge skill' : 'badge';
+      document.getElementById('modalBadges').innerHTML =
+        '<span class="' + tipoClass + '">' + escapeHtml(item.tipo || 'prompt') + '</span>' +
+        '<span class="badge">' + escapeHtml(item.categoria || '') + '</span>' +
+        (item.dificultad ? '<span class="badge">' + escapeHtml(item.dificultad) + '</span>' : '');
+
+      document.getElementById('modalTitle').textContent = item.titulo || '';
+      document.getElementById('modalResumen').textContent = item.resumen || '';
+      document.getElementById('modalContenido').textContent = currentPromptText;
+      document.getElementById('modalPromptLabel').textContent = skill ? 'Instalación / Uso en el agente' : 'Prompt / Instrucción';
+
+      var vars = (item.variables || []).join(', ');
+      document.getElementById('modalVarsSection').style.display = vars ? 'block' : 'none';
+      document.getElementById('modalVars').textContent = vars;
+
+      document.getElementById('modalPromptSection').style.display = currentPromptText ? 'block' : 'none';
+      document.getElementById('modalCopyBtn').style.display = currentPromptText ? 'inline-flex' : 'none';
+      document.getElementById('modalCopyBtn').textContent = skill ? 'Copiar instrucción' : 'Copiar prompt';
+
+      document.getElementById('modalCopyLinkBtn').style.display = linkUrl ? 'inline-flex' : 'none';
+
+      var res = item.resultado || {};
+      var imgUrl = String(res.imagen_url || '').trim();
+      var modalImagenSection = document.getElementById('modalImagenSection');
+      var modalImagen = document.getElementById('modalImagen');
+      if (imgUrl) {
+        modalImagen.onerror = function () {
+          modalImagenSection.style.display = 'none';
+          modalImagen.removeAttribute('src');
+        };
+        modalImagen.alt = res.alt || item.titulo || 'Vista previa';
+        modalImagen.src = imgUrl;
+        modalImagenSection.style.display = 'block';
+      } else {
+        modalImagen.onerror = null;
+        modalImagen.removeAttribute('src');
+        modalImagen.alt = '';
+        modalImagenSection.style.display = 'none';
+      }
+
+      var demoUrl = String(res.demo_url || '').trim();
+      var modalDemoSection = document.getElementById('modalDemoSection');
+      var modalDemoFrame = document.getElementById('modalDemoFrame');
+      var modalDemoLink = document.getElementById('modalDemoLink');
+      if (demoUrl) {
+        modalDemoFrame.src = demoUrl;
+        modalDemoLink.href = demoUrl;
+        modalDemoSection.style.display = 'block';
+      } else {
+        modalDemoFrame.src = 'about:blank';
+        modalDemoLink.removeAttribute('href');
+        modalDemoSection.style.display = 'none';
+      }
+
+      var zipUrl = repoZipUrl(item);
+      if (skill && zipUrl) {
+        modalZipBtn.href = zipUrl;
+        modalZipBtn.style.display = 'inline-flex';
+      } else {
+        modalZipBtn.removeAttribute('href');
+        modalZipBtn.style.display = 'none';
+      }
+
+      if (skill && !zipUrl) {
+        modalSkillMdBtn.style.display = 'inline-flex';
+        modalSkillMdBtn.onclick = function () {
+          downloadText((item.slug || 'skill') + '-SKILL.md', skillMd(item), 'text/markdown');
+        };
+      } else {
+        modalSkillMdBtn.style.display = 'none';
+        modalSkillMdBtn.onclick = null;
+      }
+
+      var extracto = res.extracto || '';
+      document.getElementById('modalResultadoSection').style.display = extracto ? 'block' : 'none';
+      document.getElementById('modalResultado').textContent = extracto;
+
+      var cuandoUsar = item.cuando_usar || '';
+      document.getElementById('modalCuandoUsarSection').style.display = cuandoUsar ? 'block' : 'none';
+      document.getElementById('modalCuandoUsar').textContent = cuandoUsar;
+
+      document.getElementById('modalParametrosSection').style.display = item.parametros ? 'block' : 'none';
+      document.getElementById('modalParametros').textContent = item.parametros || '';
+
+      document.getElementById('modalNoUsarSection').style.display = item.cuando_no_usarlo ? 'block' : 'none';
+      document.getElementById('modalNoUsar').textContent = item.cuando_no_usarlo || '';
+
+      document.getElementById('modalMeta').textContent =
+        'Herramienta: ' + (item.herramienta || 'IA') + ' · Actualizado: ' + (item.actualizado || '-') + ' · Fuente: ' + (item.fuente || '-');
+
+      document.body.style.overflow = 'hidden';
+      modalBackdrop.classList.add('open');
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+      var f = document.getElementById('modalDemoFrame');
+      if (f) f.src = 'about:blank';
+    }
+
+    async function loadCatalog() {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 8000);
+      try {
+        var res = await fetch('data.json?v=' + Date.now(), { signal: controller.signal, cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        items = await res.json();
+        if (!Array.isArray(items)) throw new Error('data.json no es una lista');
+        renderSelectors();
+        render();
+      } catch (err) {
+        metaBar.textContent = 'Error cargando data.json: ' + (err && err.message ? err.message : 'desconocido');
+        grid.innerHTML = '<div class="empty">No se pudo cargar <code>data.json</code>. Abre <a href="data.json" target="_blank">data.json</a> para verificar que existe y es JSON válido.</div>';
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    typeChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        typeChips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        activeType = chip.getAttribute('data-type');
+        render();
+      });
+    });
+
+    categorySelect.addEventListener('change', function () {
+      activeCategory = categorySelect.value;
+      render();
+    });
+    iaSelect.addEventListener('change', function () {
+      activeIA = iaSelect.value;
+      render();
+    });
+    searchInput.addEventListener('input', render);
+    modalClose.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', function (e) {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+    });
+    modalCopyBtn.addEventListener('click', function () { copyText(currentPromptText, modalCopyBtn); });
+    modalCopyLinkBtn.addEventListener('click', function () { copyText(currentLinkText, modalCopyLinkBtn); });
+
+    loadCatalog();
+  </script>
+</body>
+</html>
