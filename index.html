@@ -17,7 +17,9 @@
       --gold: #c99a2e;
       --tag-bg: #edf3ee;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -25,8 +27,11 @@
       line-height: 1.5;
       padding: 1.5rem 1rem 3rem;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+
     header { text-align: center; margin-bottom: 1.75rem; }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -35,76 +40,186 @@
       margin-bottom: 0.45rem;
       flex-wrap: wrap;
     }
+
     .brand-logo { height: 46px; width: auto; object-fit: contain; display: block; }
+
     header h1 { font-size: 2rem; color: var(--accent); margin: 0; }
+
     header p { color: var(--muted); max-width: 640px; margin: 0 auto; }
 
-    .controls { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem; }
+    /* Controles */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
     .search-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
     .search-row input[type="search"] {
       flex: 1;
       min-width: 220px;
       padding: 0.7rem 0.9rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       background: var(--surface);
+      color: var(--text);
     }
-    .type-chips { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-    .type-chip {
-      padding: 0.4rem 0.85rem;
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn,
+    .pill-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 40px;
+      padding: 0 0.95rem;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: var(--surface);
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      position: relative;
+      user-select: none;
     }
-    .type-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .select-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.6rem;
+    .pill-btn:hover,
+    .pill-select:hover {
+      border-color: var(--accent);
     }
-    .select-field { display: flex; flex-direction: column; gap: 0.25rem; }
-    .select-field label {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .select-field select {
+
+    .pill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .pill-icon svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .pill-caret {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.1rem;
+      opacity: 0.75;
+    }
+
+    .pill-caret svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    /* Select nativo invisible sobre la píldora para conservar el picker móvil */
+    .pill-select select {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      padding: 0.6rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-family: inherit;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 1rem;
+      border: none;
+      background: transparent;
     }
 
-    .meta-bar { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .pill-select.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
 
+    .meta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .meta-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      display: inline-block;
+    }
+
+    .meta-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .meta-bar svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      opacity: 0.8;
+    }
+
+    /* Grid de tarjetas */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1rem;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 0.75rem;
       cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
     .card-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; font-size: 0.75rem; }
+
     .badge {
       padding: 0.18rem 0.55rem;
       border-radius: 999px;
@@ -113,9 +228,17 @@
       font-weight: 600;
       text-transform: capitalize;
     }
-    .badge.skill { background: #fdf6e4; color: #8a6612; border: 1px solid #f0dda9; }
+
+    .badge.skill {
+      background: #fdf6e4;
+      color: #8a6612;
+      border: 1px solid #f0dda9;
+    }
+
     .card h2 { font-size: 1.05rem; line-height: 1.3; }
+
     .card p { font-size: 0.9rem; color: var(--muted); }
+
     .card-meta {
       font-size: 0.8rem;
       color: var(--muted);
@@ -124,7 +247,9 @@
       padding-top: 0.5rem;
       margin-top: 0.5rem;
     }
+
     .card-meta strong { color: var(--text); }
+
     .card-footer {
       display: flex;
       justify-content: space-between;
@@ -136,7 +261,9 @@
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
     }
+
     .card-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
     .btn-copy-sm, .btn-link-sm {
       border: none;
       border-radius: 6px;
@@ -145,11 +272,23 @@
       cursor: pointer;
       font-weight: 600;
     }
+
     .btn-copy-sm { background: var(--accent); color: #fff; }
     .btn-copy-sm:hover { background: var(--accent-hover); }
-    .btn-link-sm { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+    .btn-link-sm {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
     .btn-link-sm:hover { background: var(--tag-bg); }
-    .empty { text-align: center; color: var(--muted); padding: 2rem; grid-column: 1 / -1; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem;
+      grid-column: 1 / -1;
+    }
 
     /* Modal */
     .modal-backdrop {
@@ -162,7 +301,9 @@
       padding: 1rem;
       z-index: 50;
     }
+
     .modal-backdrop.open { display: flex; }
+
     .modal {
       background: var(--surface);
       border-radius: 14px;
@@ -176,6 +317,7 @@
       flex-direction: column;
       gap: 1rem;
     }
+
     .modal-close {
       position: absolute;
       top: 1rem;
@@ -189,7 +331,9 @@
       cursor: pointer;
       color: var(--text);
     }
+
     .modal h2 { padding-right: 2.2rem; font-size: 1.3rem; }
+
     .prompt-box {
       background: #f2f5f2;
       border: 1px solid var(--border);
@@ -200,13 +344,16 @@
       font-size: 0.88rem;
       line-height: 1.45;
     }
+
     .modal-section strong {
       display: block;
       font-size: 0.85rem;
       color: var(--accent);
       margin-bottom: 0.2rem;
     }
+
     .modal-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
     .btn-primary {
       background: var(--accent);
       color: #fff;
@@ -217,7 +364,13 @@
       cursor: pointer;
       font-weight: 600;
     }
-    a.btn-primary { text-decoration: none; display: inline-flex; align-items: center; }
+
+    a.btn-primary {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
     .btn-secondary {
       background: transparent;
       color: var(--accent);
@@ -231,12 +384,16 @@
       display: inline-flex;
       align-items: center;
     }
+
+    .btn-secondary:hover { background: var(--tag-bg); }
+
     .modal-image-wrap {
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
       background: #f2f5f2;
     }
+
     .modal-image-wrap img {
       display: block;
       width: 100%;
@@ -244,6 +401,7 @@
       object-fit: contain;
       background: #f2f5f2;
     }
+
     .demo-wrap iframe {
       width: 100%;
       height: 380px;
@@ -252,6 +410,7 @@
       background: #fff;
       display: block;
     }
+
     .btn-link {
       display: inline-block;
       margin-top: 0.45rem;
@@ -271,7 +430,13 @@
       border-radius: 12px;
       text-align: center;
     }
-    .newsletter-box h2 { font-size: 1.35rem; color: var(--accent); margin-bottom: 0.25rem; }
+
+    .newsletter-box h2 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
     .newsletter-kicker {
       font-size: 0.75rem;
       font-weight: 700;
@@ -280,6 +445,7 @@
       color: var(--gold);
       margin-bottom: 0.9rem;
     }
+
     .newsletter-sections {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,6 +454,7 @@
       margin: 0 auto 1rem;
       max-width: 520px;
     }
+
     .newsletter-sections div {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -296,14 +463,26 @@
       font-size: 0.8rem;
       color: var(--text);
     }
+
     .newsletter-sections strong {
       display: block;
       font-size: 0.78rem;
       color: var(--accent);
       margin-bottom: 0.1rem;
     }
-    @media (max-width: 480px) { .newsletter-sections { grid-template-columns: 1fr; } }
-    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
+
+    @media (max-width: 640px) {
+      .newsletter-sections { grid-template-columns: 1fr; }
+      .meta-wrap { margin-left: 0; width: 100%; justify-content: flex-start; }
+      .meta-divider { display: none; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
   </style>
 </head>
 <body>
@@ -320,28 +499,82 @@
       <div class="search-row">
         <input id="searchInput" type="search" placeholder="Buscar por título, uso o etiqueta..." />
       </div>
-      <div class="type-chips" id="typeChips" aria-label="Filtrar por tipo">
-        <button class="type-chip active" type="button" data-type="todos">Todos los tipos</button>
-        <button class="type-chip" type="button" data-type="prompt">Prompts</button>
-        <button class="type-chip" type="button" data-type="skill">Skills</button>
-      </div>
-      <div class="select-row">
-        <div class="select-field">
-          <label for="categorySelect">Categoría</label>
-          <select id="categorySelect">
-            <option value="todas">Todas las categorías</option>
-          </select>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button class="pill-btn type-chip" type="button" data-type="prompt" aria-pressed="false">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </span>
+            Prompts
+          </button>
+
+          <button class="pill-btn type-chip" type="button" data-type="skill" aria-pressed="false">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </span>
+            Skills
+          </button>
+
+          <div class="pill-select" id="catPill">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </span>
+            <span id="catLabel">Categoría</span>
+            <span class="pill-caret" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+            <select id="categorySelect" aria-label="Filtrar por categoría">
+              <option value="todas">Todas las categorías</option>
+            </select>
+          </div>
+
+          <div class="pill-select" id="iaPill">
+            <span class="pill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </span>
+            <span id="iaLabel">IA / Herramienta</span>
+            <span class="pill-caret" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+            <select id="iaSelect" aria-label="Filtrar por IA o herramienta">
+              <option value="todas">Todas las IA</option>
+            </select>
+          </div>
         </div>
-        <div class="select-field">
-          <label for="iaSelect">IA / Herramienta</label>
-          <select id="iaSelect">
-            <option value="todas">Todas las IA</option>
-          </select>
+
+        <div class="meta-wrap">
+          <span class="meta-divider" aria-hidden="true"></span>
+          <div class="meta-bar" id="metaBar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7V4h3"></path>
+              <path d="M20 7V4h-3"></path>
+              <path d="M4 17v3h3"></path>
+              <path d="M20 17v3h-3"></path>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+            </svg>
+            <span id="metaText">Cargando catálogo...</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="meta-bar" id="metaBar">Cargando catálogo...</div>
     <main class="grid" id="catalogGrid"></main>
 
     <section class="newsletter-box" aria-label="Newsletter Labs Notes">
@@ -442,10 +675,15 @@
 
     var grid = document.getElementById('catalogGrid');
     var metaBar = document.getElementById('metaBar');
+    var metaText = document.getElementById('metaText');
     var searchInput = document.getElementById('searchInput');
     var typeChips = document.querySelectorAll('.type-chip');
     var categorySelect = document.getElementById('categorySelect');
     var iaSelect = document.getElementById('iaSelect');
+    var catLabel = document.getElementById('catLabel');
+    var iaLabel = document.getElementById('iaLabel');
+    var catPill = document.getElementById('catPill');
+    var iaPill = document.getElementById('iaPill');
 
     var modalBackdrop = document.getElementById('modalBackdrop');
     var modalClose = document.getElementById('modalClose');
@@ -457,8 +695,8 @@
     var currentLinkText = '';
 
     window.addEventListener('error', function (e) {
-      if (metaBar && metaBar.textContent === 'Cargando catálogo...') {
-        metaBar.textContent = 'Error de script: ' + (e.message || 'desconocido');
+      if (metaText && metaText.textContent === 'Cargando catálogo...') {
+        metaText.textContent = 'Error de script: ' + (e.message || 'desconocido');
       }
     });
 
@@ -510,6 +748,14 @@
       return 'https://github.com/' + owner + '/' + repo + '/archive/HEAD.zip';
     }
 
+    function syncTypeButtons() {
+      typeChips.forEach(function (chip) {
+        var isActive = chip.getAttribute('data-type') === activeType;
+        chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
     function renderSelectors() {
       var cats = [];
       for (var i = 0; i < items.length; i++) {
@@ -530,6 +776,7 @@
       }
       if (cats.indexOf(activeCategory) === -1) activeCategory = 'todas';
       categorySelect.value = activeCategory;
+      updateCatLabel();
 
       var iaSet = ['claude', 'chatgpt', 'gemini', 'claude code / github'];
       for (var k = 0; k < items.length; k++) {
@@ -552,6 +799,29 @@
       }
       if (iaSet.indexOf(activeIA) === -1) activeIA = 'todas';
       iaSelect.value = activeIA;
+      updateIALabel();
+    }
+
+    function updateCatLabel() {
+      if (activeCategory === 'todas') {
+        catLabel.textContent = 'Categoría';
+        catPill.classList.remove('active');
+      } else {
+        var opt = categorySelect.options[categorySelect.selectedIndex];
+        catLabel.textContent = opt ? opt.textContent : 'Categoría';
+        catPill.classList.add('active');
+      }
+    }
+
+    function updateIALabel() {
+      if (activeIA === 'todas') {
+        iaLabel.textContent = 'IA / Herramienta';
+        iaPill.classList.remove('active');
+      } else {
+        var opt = iaSelect.options[iaSelect.selectedIndex];
+        iaLabel.textContent = opt ? opt.textContent : 'IA / Herramienta';
+        iaPill.classList.add('active');
+      }
     }
 
     function render() {
@@ -574,7 +844,7 @@
         return matchCat && matchTipo && matchIA && matchQ;
       });
 
-      metaBar.textContent = 'Mostrando ' + filtered.length + ' de ' + items.length + ' fichas';
+      metaText.textContent = 'Mostrando ' + filtered.length + ' de ' + items.length + ' fichas';
 
       if (filtered.length === 0) {
         grid.innerHTML = '<div class="empty">No hay fichas que coincidan con tu filtro.</div>';
@@ -807,10 +1077,11 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         items = await res.json();
         if (!Array.isArray(items)) throw new Error('data.json no es una lista');
+        syncTypeButtons();
         renderSelectors();
         render();
       } catch (err) {
-        metaBar.textContent = 'Error cargando data.json: ' + (err && err.message ? err.message : 'desconocido');
+        metaText.textContent = 'Error cargando data.json: ' + (err && err.message ? err.message : 'desconocido');
         grid.innerHTML = '<div class="empty">No se pudo cargar <code>data.json</code>. Abre <a href="data.json" target="_blank">data.json</a> para verificar que existe y es JSON válido.</div>';
       } finally {
         clearTimeout(timer);
@@ -819,21 +1090,25 @@
 
     typeChips.forEach(function (chip) {
       chip.addEventListener('click', function () {
-        typeChips.forEach(function (c) { c.classList.remove('active'); });
-        chip.classList.add('active');
-        activeType = chip.getAttribute('data-type');
+        var clicked = chip.getAttribute('data-type');
+        activeType = (activeType === clicked) ? 'todos' : clicked;
+        syncTypeButtons();
         render();
       });
     });
 
     categorySelect.addEventListener('change', function () {
       activeCategory = categorySelect.value;
+      updateCatLabel();
       render();
     });
+
     iaSelect.addEventListener('change', function () {
       activeIA = iaSelect.value;
+      updateIALabel();
       render();
     });
+
     searchInput.addEventListener('input', render);
     modalClose.addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', function (e) {
