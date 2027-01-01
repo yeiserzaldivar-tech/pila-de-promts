@@ -83,8 +83,12 @@
       flex-wrap: wrap;
     }
 
-    .pill-btn,
-    .pill-select {
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -99,14 +103,10 @@
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-      position: relative;
       user-select: none;
     }
 
-    .pill-btn:hover,
-    .pill-select:hover {
-      border-color: var(--accent);
-    }
+    .pill-btn:hover { border-color: var(--accent); }
 
     .pill-btn.active {
       background: var(--accent);
@@ -123,42 +123,109 @@
       flex-shrink: 0;
     }
 
-    .pill-icon svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-    }
+    .pill-icon svg { width: 16px; height: 16px; display: block; }
 
     .pill-caret {
       display: inline-flex;
       align-items: center;
       margin-left: 0.1rem;
       opacity: 0.75;
+      transition: transform 0.15s ease;
     }
 
-    .pill-caret svg {
-      width: 12px;
-      height: 12px;
-      display: block;
-    }
+    .pill-caret svg { width: 12px; height: 12px; display: block; }
 
-    /* Select nativo invisible sobre la píldora para conservar el picker móvil */
-    .pill-select select {
+    .dropdown.open .pill-caret { transform: rotate(180deg); }
+
+    /* Menú flotante blanco estilo tarjeta redondeada */
+    .popover {
+      display: none;
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-      font-size: 1rem;
-      border: none;
-      background: transparent;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 235px;
+      max-width: min(320px, calc(100vw - 2rem));
+      max-height: 320px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      padding: 0.45rem;
+      z-index: 45;
     }
 
-    .pill-select.active {
-      background: var(--accent);
+    .dropdown.open .popover { display: block; }
+
+    .popover-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .popover-item:hover { background: var(--bg); }
+
+    .popover-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .popover-item-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .popover-item.active .popover-item-icon { color: var(--accent); }
+
+    .popover-item-icon svg { width: 17px; height: 17px; display: block; }
+
+    .popover-item-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.8px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease;
+    }
+
+    .popover-item.active .radio-dot {
       border-color: var(--accent);
-      color: #fff;
+    }
+
+    .popover-item.active .radio-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
     .meta-wrap {
@@ -186,12 +253,7 @@
       color: var(--muted);
     }
 
-    .meta-bar svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-      opacity: 0.8;
-    }
+    .meta-bar svg { width: 16px; height: 16px; display: block; opacity: 0.8; }
 
     /* Grid de tarjetas */
     .grid {
@@ -520,42 +582,44 @@
             Skills
           </button>
 
-          <div class="pill-select" id="catPill">
-            <span class="pill-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-                <rect x="3" y="14" width="7" height="7"></rect>
-              </svg>
-            </span>
-            <span id="catLabel">Categoría</span>
-            <span class="pill-caret" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-            <select id="categorySelect" aria-label="Filtrar por categoría">
-              <option value="todas">Todas las categorías</option>
-            </select>
+          <!-- Dropdown Categoría -->
+          <div class="dropdown" id="catDropdown">
+            <button class="pill-btn" id="catPill" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="pill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </span>
+              <span id="catLabel">Categoría</span>
+              <span class="pill-caret" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="popover" id="catPopover" role="listbox" aria-label="Categorías"></div>
           </div>
 
-          <div class="pill-select" id="iaPill">
-            <span class="pill-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-            </span>
-            <span id="iaLabel">IA / Herramienta</span>
-            <span class="pill-caret" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-            <select id="iaSelect" aria-label="Filtrar por IA o herramienta">
-              <option value="todas">Todas las IA</option>
-            </select>
+          <!-- Dropdown IA / Herramienta -->
+          <div class="dropdown" id="iaDropdown">
+            <button class="pill-btn" id="iaPill" type="button" aria-haspopup="listbox" aria-expanded="false">
+              <span class="pill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </span>
+              <span id="iaLabel">IA / Herramienta</span>
+              <span class="pill-caret" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div class="popover" id="iaPopover" role="listbox" aria-label="IA o herramienta"></div>
           </div>
         </div>
 
@@ -674,16 +738,19 @@
     var activeIA = 'todas';
 
     var grid = document.getElementById('catalogGrid');
-    var metaBar = document.getElementById('metaBar');
     var metaText = document.getElementById('metaText');
     var searchInput = document.getElementById('searchInput');
     var typeChips = document.querySelectorAll('.type-chip');
-    var categorySelect = document.getElementById('categorySelect');
-    var iaSelect = document.getElementById('iaSelect');
-    var catLabel = document.getElementById('catLabel');
-    var iaLabel = document.getElementById('iaLabel');
+
+    var catDropdown = document.getElementById('catDropdown');
     var catPill = document.getElementById('catPill');
+    var catPopover = document.getElementById('catPopover');
+    var catLabel = document.getElementById('catLabel');
+
+    var iaDropdown = document.getElementById('iaDropdown');
     var iaPill = document.getElementById('iaPill');
+    var iaPopover = document.getElementById('iaPopover');
+    var iaLabel = document.getElementById('iaLabel');
 
     var modalBackdrop = document.getElementById('modalBackdrop');
     var modalClose = document.getElementById('modalClose');
@@ -693,6 +760,9 @@
     var modalSkillMdBtn = document.getElementById('modalSkillMdBtn');
     var currentPromptText = '';
     var currentLinkText = '';
+
+    var ICON_FOLDER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
+    var ICON_SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>';
 
     window.addEventListener('error', function (e) {
       if (metaText && metaText.textContent === 'Cargando catálogo...') {
@@ -748,12 +818,30 @@
       return 'https://github.com/' + owner + '/' + repo + '/archive/HEAD.zip';
     }
 
-    function syncTypeButtons() {
-      typeChips.forEach(function (chip) {
-        var isActive = chip.getAttribute('data-type') === activeType;
-        chip.classList.toggle('active', isActive);
-        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    function closeAllDropdowns() {
+      catDropdown.classList.remove('open');
+      iaDropdown.classList.remove('open');
+      catPill.setAttribute('aria-expanded', 'false');
+      iaPill.setAttribute('aria-expanded', 'false');
+    }
+
+    function makePopoverItem(label, value, active, iconSvg, onClick) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'popover-item' + (active ? ' active' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.innerHTML =
+        '<span class="popover-item-left">' +
+          '<span class="popover-item-icon" aria-hidden="true">' + iconSvg + '</span>' +
+          '<span class="popover-item-label">' + escapeHtml(label) + '</span>' +
+        '</span>' +
+        '<span class="radio-dot" aria-hidden="true"></span>';
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        onClick(value, label);
       });
+      return btn;
     }
 
     function renderSelectors() {
@@ -763,20 +851,29 @@
         if (c && cats.indexOf(c) === -1) cats.push(c);
       }
       cats.sort();
-      categorySelect.innerHTML = '';
-      var allCat = document.createElement('option');
-      allCat.value = 'todas';
-      allCat.textContent = 'Todas las categorías';
-      categorySelect.appendChild(allCat);
+
+      catPopover.innerHTML = '';
+      catPopover.appendChild(makePopoverItem('Todas las categorías', 'todas', activeCategory === 'todas', ICON_FOLDER, function (val) {
+        activeCategory = val;
+        updateCatUI();
+        closeAllDropdowns();
+        render();
+      }));
+
       for (var j = 0; j < cats.length; j++) {
-        var opt = document.createElement('option');
-        opt.value = cats[j];
-        opt.textContent = cats[j].replace(/-/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); });
-        categorySelect.appendChild(opt);
+        (function (cat) {
+          var label = cat.replace(/-/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+          catPopover.appendChild(makePopoverItem(label, cat, activeCategory === cat, ICON_FOLDER, function (val, lbl) {
+            activeCategory = val;
+            updateCatUI(lbl);
+            closeAllDropdowns();
+            render();
+          }));
+        })(cats[j]);
       }
+
       if (cats.indexOf(activeCategory) === -1) activeCategory = 'todas';
-      categorySelect.value = activeCategory;
-      updateCatLabel();
+      updateCatUI();
 
       var iaSet = ['claude', 'chatgpt', 'gemini', 'claude code / github'];
       for (var k = 0; k < items.length; k++) {
@@ -786,42 +883,57 @@
         }
       }
       iaSet.sort();
-      iaSelect.innerHTML = '';
-      var allIA = document.createElement('option');
-      allIA.value = 'todas';
-      allIA.textContent = 'Todas las IA';
-      iaSelect.appendChild(allIA);
+
+      iaPopover.innerHTML = '';
+      iaPopover.appendChild(makePopoverItem('Todas las IA', 'todas', activeIA === 'todas', ICON_SPARK, function (val) {
+        activeIA = val;
+        updateIAUI();
+        closeAllDropdowns();
+        render();
+      }));
+
       for (var n = 0; n < iaSet.length; n++) {
-        var o = document.createElement('option');
-        o.value = iaSet[n];
-        o.textContent = iaSet[n].replace(/\b\w/g, function (l) { return l.toUpperCase(); });
-        iaSelect.appendChild(o);
+        (function (iaVal) {
+          var label = iaVal.replace(/\b\w/g, function (l) { return l.toUpperCase(); });
+          iaPopover.appendChild(makePopoverItem(label, iaVal, activeIA === iaVal, ICON_SPARK, function (val, lbl) {
+            activeIA = val;
+            updateIAUI(lbl);
+            closeAllDropdowns();
+            render();
+          }));
+        })(iaSet[n]);
       }
+
       if (iaSet.indexOf(activeIA) === -1) activeIA = 'todas';
-      iaSelect.value = activeIA;
-      updateIALabel();
+      updateIAUI();
     }
 
-    function updateCatLabel() {
+    function updateCatUI(label) {
       if (activeCategory === 'todas') {
         catLabel.textContent = 'Categoría';
         catPill.classList.remove('active');
       } else {
-        var opt = categorySelect.options[categorySelect.selectedIndex];
-        catLabel.textContent = opt ? opt.textContent : 'Categoría';
+        catLabel.textContent = label || activeCategory.replace(/-/g, ' ').replace(/\b\w/g, function (l) { return l.toUpperCase(); });
         catPill.classList.add('active');
       }
     }
 
-    function updateIALabel() {
+    function updateIAUI(label) {
       if (activeIA === 'todas') {
         iaLabel.textContent = 'IA / Herramienta';
         iaPill.classList.remove('active');
       } else {
-        var opt = iaSelect.options[iaSelect.selectedIndex];
-        iaLabel.textContent = opt ? opt.textContent : 'IA / Herramienta';
+        iaLabel.textContent = label || activeIA.replace(/\b\w/g, function (l) { return l.toUpperCase(); });
         iaPill.classList.add('active');
       }
+    }
+
+    function syncTypeButtons() {
+      typeChips.forEach(function (chip) {
+        var isActive = chip.getAttribute('data-type') === activeType;
+        chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
     }
 
     function render() {
@@ -1097,16 +1209,28 @@
       });
     });
 
-    categorySelect.addEventListener('change', function () {
-      activeCategory = categorySelect.value;
-      updateCatLabel();
-      render();
+    catPill.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = catDropdown.classList.contains('open');
+      closeAllDropdowns();
+      if (!wasOpen) {
+        catDropdown.classList.add('open');
+        catPill.setAttribute('aria-expanded', 'true');
+      }
     });
 
-    iaSelect.addEventListener('change', function () {
-      activeIA = iaSelect.value;
-      updateIALabel();
-      render();
+    iaPill.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var wasOpen = iaDropdown.classList.contains('open');
+      closeAllDropdowns();
+      if (!wasOpen) {
+        iaDropdown.classList.add('open');
+        iaPill.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.dropdown')) closeAllDropdowns();
     });
 
     searchInput.addEventListener('input', render);
@@ -1115,7 +1239,10 @@
       if (e.target === modalBackdrop) closeModal();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeModal();
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        if (modalBackdrop.classList.contains('open')) closeModal();
+      }
     });
     modalCopyBtn.addEventListener('click', function () { copyText(currentPromptText, modalCopyBtn); });
     modalCopyLinkBtn.addEventListener('click', function () { copyText(currentLinkText, modalCopyLinkBtn); });
